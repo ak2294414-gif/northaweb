@@ -17,10 +17,116 @@ const HOME_SOLUTIONS = [
   { key: 'hotel',      icon: '🏨', title: 'Hotel / Homestay / PG', desc: 'Room listings, amenities, booking inquiry',                price: 'From ₹17,999', accent: '#1D4ED8' },
 ];
 
-/* Only live demos shown */
+/* All 12 live demos on domeweb.shop */
 const HOME_DEMOS = [
-  { key: 'showcase',    icon: '🛍️', title: 'Collection Showcase Website', type: 'Clothing Store — Live Demo',  live: true, url: 'https://domeweb.shop/',      urlLabel: 'domeweb.shop' },
-  { key: 'restaurant',  icon: '🍽️', title: 'Restaurant / Cafe Website',   type: 'Restaurant — Live Demo',      live: true, url: 'https://northwebco.shop/pages/demos/restaurant/', urlLabel: 'Demo Site' },
+  {
+    key: 'showcase',
+    icon: '🛍️',
+    title: 'Collection Showcase Website',
+    type: 'Clothing Store — Retail / Brand',
+    live: true,
+    url: 'https://domeweb.shop/collection-showcase/',
+    urlLabel: 'domeweb.shop/collection-showcase'
+  },
+  {
+    key: 'ecommerce',
+    icon: '🛒',
+    title: 'D2C E-commerce Store',
+    type: 'Online Shop — Direct to Consumer',
+    live: true,
+    url: 'https://domeweb.shop/d2c-ecommerce/',
+    urlLabel: 'domeweb.shop/d2c-ecommerce'
+  },
+  {
+    key: 'restaurant',
+    icon: '🍽️',
+    title: 'Restaurant & Cafe Website',
+    type: 'Food & Beverage — Dine In / Takeaway',
+    live: true,
+    url: 'https://domeweb.shop/restaurant-cafe/',
+    urlLabel: 'domeweb.shop/restaurant-cafe'
+  },
+  {
+    key: 'business',
+    icon: '🏢',
+    title: 'Business / Corporate Website',
+    type: 'Business Services — B2B / Local',
+    live: true,
+    url: 'https://domeweb.shop/business-corporate/',
+    urlLabel: 'domeweb.shop/business-corporate'
+  },
+  {
+    key: 'portfolio',
+    icon: '🎨',
+    title: 'Portfolio / Freelance Website',
+    type: 'Creative — Designer / Freelancer',
+    live: true,
+    url: 'https://domeweb.shop/portfolio/',
+    urlLabel: 'domeweb.shop/portfolio'
+  },
+  {
+    key: 'realestate',
+    icon: '🏠',
+    title: 'Real Estate / Property Website',
+    type: 'Property — Listings & Enquiry',
+    live: true,
+    url: 'https://domeweb.shop/real-estate/',
+    urlLabel: 'domeweb.shop/real-estate'
+  },
+  {
+    key: 'medical',
+    icon: '🏥',
+    title: 'Healthcare & Clinic Website',
+    type: 'Medical — Doctor / Clinic / Hospital',
+    live: true,
+    url: 'https://domeweb.shop/healthcare-clinic/',
+    urlLabel: 'domeweb.shop/healthcare-clinic'
+  },
+  {
+    key: 'education',
+    icon: '📚',
+    title: 'Education / EdTech Website',
+    type: 'Education — Coaching / Online Courses',
+    live: true,
+    url: 'https://domeweb.shop/education-edtech/',
+    urlLabel: 'domeweb.shop/education-edtech'
+  },
+  {
+    key: 'saas',
+    icon: '💻',
+    title: 'SaaS / Software Product Website',
+    type: 'Tech — SaaS / App / Software',
+    live: true,
+    url: 'https://domeweb.shop/saas-software/',
+    urlLabel: 'domeweb.shop/saas-software'
+  },
+  {
+    key: 'event',
+    icon: '🎉',
+    title: 'Event & Wedding Planner Website',
+    type: 'Events — Wedding / Corporate Events',
+    live: true,
+    url: 'https://domeweb.shop/event-wedding/',
+    urlLabel: 'domeweb.shop/event-wedding'
+  },
+  {
+    key: 'ngo',
+    icon: '🤝',
+    title: 'NGO / Non-profit Website',
+    type: 'Social Impact — NGO / Charity / Trust',
+    live: true,
+    url: 'https://domeweb.shop/ngo-nonprofit/',
+    urlLabel: 'domeweb.shop/ngo-nonprofit'
+  },
+  {
+    key: 'gym',
+    icon: '💪',
+    title: 'Fitness & Wellness / Gym Website',
+    type: 'Health — Gym / Yoga / Wellness Studio',
+    live: true,
+    url: 'https://domeweb.shop/fitness-wellness/',
+    urlLabel: 'domeweb.shop/fitness-wellness'
+  },
 ];
 
 /* ---------- RENDER SOLUTION CARDS ---------- */
