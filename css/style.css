@@ -205,3 +205,60 @@ footer {
   text-transform: uppercase; letter-spacing: .04em;
   vertical-align: middle; margin-left: .35rem;
 }
+
+/* ── WINTER SALE BANNER (site-wide, snow/winter theme) ── */
+#winter-sale-bar {
+  position: sticky; top: 0; z-index: 1000;
+  overflow: hidden; white-space: nowrap;
+  background: linear-gradient(90deg, #0b3d91, #1565c0 50%, #0b3d91);
+  background-size: 200% 100%;
+  animation: wsb-shimmer 6s linear infinite;
+  color: #fff; font-size: .82rem; font-weight: 600;
+  padding: .5rem 0; border-bottom: 2px solid #e8f3ff;
+}
+.wsb-track {
+  display: inline-flex; gap: 3.5rem;
+  animation: wsb-scroll 22s linear infinite;
+  padding-left: 100%;
+}
+.wsb-item { display: inline-flex; align-items: center; gap: .35rem; }
+.wsb-item a { color: #ffe9a8; text-decoration: underline; font-weight: 700; }
+.wsb-item strong { color: #ffe9a8; }
+@keyframes wsb-scroll { from { transform: translateX(0); } to { transform: translateX(-100%); } }
+@keyframes wsb-shimmer { 0% { background-position: 0% 0; } 100% { background-position: 200% 0; } }
+body.has-winter-banner nav[role="navigation"] { top: 0; }
+@media (prefers-reduced-motion: reduce) {
+  .wsb-track { animation: none; padding-left: 1rem; }
+  #winter-sale-bar { animation: none; }
+}
+
+/* ── DISCOUNT PRICE DISPLAY (real coupon-based discount, e.g. WINTER30) ── */
+.price-was { text-decoration: line-through; opacity: .6; font-weight: 500; margin-right: .4rem; }
+.price-now { color: #16A34A; font-weight: 800; }
+.discount-badge {
+  display: inline-block; background: #dc2626; color: #fff;
+  font-size: .62rem; font-weight: 800; letter-spacing: .03em;
+  border-radius: 99px; padding: .12rem .5rem; margin-left: .4rem;
+  vertical-align: middle; text-transform: uppercase;
+}
+
+/* ── COUPON BOX ── */
+.coupon-box {
+  display: flex; gap: .5rem; margin-top: .75rem;
+}
+.coupon-box input {
+  flex: 1; min-width: 0; padding: .55rem .75rem;
+  border: 1px solid var(--border, #d7e0ea); border-radius: 8px;
+  font-size: .85rem; text-transform: uppercase;
+}
+.coupon-apply-btn { padding: .55rem 1rem; font-size: .85rem; white-space: nowrap; }
+.coupon-result { margin-top: .5rem; font-size: .85rem; min-height: 1.2em; }
+.coupon-valid { color: #16A34A; font-weight: 700; }
+.coupon-invalid { color: #dc2626; font-weight: 600; }
+.coupon-pop { display: inline-block; animation: coupon-pop .45s ease; }
+@keyframes coupon-pop {
+  0%   { transform: scale(0.7); opacity: 0; }
+  60%  { transform: scale(1.08); opacity: 1; }
+  100% { transform: scale(1); }
+}
+@media (prefers-reduced-motion: reduce) { .coupon-pop { animation: none; } }

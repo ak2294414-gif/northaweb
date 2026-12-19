@@ -17,8 +17,27 @@ const EMAIL      = 'northwebco.shop@gmail.com';
 /* All paths are now root-relative — base-detect.js handles GitHub Pages */
 function getRelHref(path) { return path; }
 
+/* ---------- WINTER SALE BANNER (site-wide) ---------- */
+function renderWinterSaleBanner() {
+  if (document.getElementById('winter-sale-bar')) return;
+  const bar = document.createElement('div');
+  bar.id = 'winter-sale-bar';
+  bar.innerHTML = `
+    <div class="wsb-track">
+      <span class="wsb-item">❄️ <strong>Winter Sale</strong> — use code <strong>WINTER30</strong> for 30% OFF one-time setup fee</span>
+      <span class="wsb-item">🎉 Monthly maintenance price stays the same — only the setup fee is discounted</span>
+      <span class="wsb-item">⏳ Limited-time offer — <a href="/pages/solutions/showcase.html">Apply coupon on any plan →</a></span>
+      <span class="wsb-item">❄️ <strong>Winter Sale</strong> — use code <strong>WINTER30</strong> for 30% OFF one-time setup fee</span>
+      <span class="wsb-item">🎉 Monthly maintenance price stays the same — only the setup fee is discounted</span>
+      <span class="wsb-item">⏳ Limited-time offer — <a href="/pages/solutions/showcase.html">Apply coupon on any plan →</a></span>
+    </div>`;
+  document.body.prepend(bar);
+  document.body.classList.add('has-winter-banner');
+}
+
 /* ---------- NAV ---------- */
 function renderNav(activePage) {
+  renderWinterSaleBanner();
   const linksHTML = NAV_LINKS.map(l => {
     const isAct = activePage && l.href.includes(activePage);
     const cls   = [l.highlight ? 'btn-nav' : '', isAct ? 'active' : ''].filter(Boolean).join(' ');

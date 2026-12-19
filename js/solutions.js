@@ -289,6 +289,29 @@ const SOLUTIONS = {
 
 let _calcState = {};
 
+/* ---------- COUPON SYSTEM (genuine discount, real base price) ---------- */
+const COUPONS = {
+  'WINTER30': { pct: 30, label: 'Winter Sale — 30% off setup fee' }
+};
+let _appliedCoupon = null;
+
+function applyCoupon() {
+  const input  = document.getElementById('coupon-input');
+  const result = document.getElementById('coupon-result');
+  if (!input || !result) return;
+  const code = (input.value || '').trim().toUpperCase();
+  const c = COUPONS[code];
+  if (!c) {
+    _appliedCoupon = null;
+    result.innerHTML = code ? `<span class="coupon-invalid">Invalid or expired code.</span>` : '';
+    calcRender();
+    return;
+  }
+  _appliedCoupon = c;
+  result.innerHTML = `<span class="coupon-valid coupon-pop">✅ ${c.label} applied!</span>`;
+  calcRender();
+}
+
 function initCalcState(key) {
   const cfg = ADDONS[key];
   if (!cfg) return;
@@ -356,7 +379,17 @@ function calcRender() {
   const bdEl    = document.getElementById('cr-breakdown');
   const btnEl   = document.getElementById('cr-book-btn');
 
-  if (setupEl)   setupEl.textContent = '₹' + totalSetup.toLocaleString('en-IN');
+  const rawSetup = totalSetup;
+  let finalSetup = totalSetup;
+  if (_appliedCoupon) {
+    finalSetup = Math.round(totalSetup * (1 - _appliedCoupon.pct / 100));
+  }
+
+  if (setupEl) {
+    setupEl.innerHTML = _appliedCoupon
+      ? `<span class="price-was">₹${rawSetup.toLocaleString('en-IN')}</span><span class="price-now">₹${finalSetup.toLocaleString('en-IN')}</span><span class="discount-badge">${_appliedCoupon.pct}% OFF</span>`
+      : '₹' + rawSetup.toLocaleString('en-IN');
+  }
   if (mEl)       mEl.textContent     = '₹' + totalMonthly.toLocaleString('en-IN') + '/mo';
   if (bdEl)      bdEl.innerHTML      = lines.length
     ? lines.map(l => `<li>${l}</li>`).join('')
@@ -365,13 +398,18 @@ function calcRender() {
   if (btnEl) {
     // Build a compact addons summary for the URL
     const addonsSummary = lines.length ? lines.join(' | ') : 'Base plan only';
-    const p = new URLSearchParams({
+    const params = {
       service:       key,
       locked:        '1',
-      setup_price:   totalSetup,
+      setup_price:   finalSetup,
       monthly_price: totalMonthly,
       addons:        addonsSummary
-    });
+    };
+    if (_appliedCoupon) {
+      params.coupon = 'WINTER30';
+      params.setup_price_original = rawSetup;
+    }
+    const p = new URLSearchParams(params);
     btnEl.href = `/pages/booking.html?${p}`;
   }
 }
@@ -463,6 +501,11 @@ function buildCalculatorHTML(key) {
           <div class="cpro-price-block">
             <div class="cpro-price-label">One-time Setup</div>
             <div class="cpro-price-val" id="cr-setup">₹${cfg.base.setup.toLocaleString('en-IN')}</div>
+            <div id="coupon-box" class="coupon-box">
+              <input id="coupon-input" type="text" placeholder="Have a coupon code?" aria-label="Coupon code">
+              <button type="button" class="btn-secondary coupon-apply-btn" onclick="applyCoupon()">Apply</button>
+            </div>
+            <div id="coupon-result" class="coupon-result" aria-live="polite"></div>
           </div>
 
           <div class="cpro-divider"></div>
