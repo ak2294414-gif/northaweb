@@ -17,50 +17,189 @@ const EMAIL      = 'northwebco.shop@gmail.com';
 /* All paths are now root-relative — base-detect.js handles GitHub Pages */
 function getRelHref(path) { return path; }
 
-/* ---------- WINTER SALE BANNER (site-wide) ---------- */
-function renderWinterSaleBanner() {
-  if (document.getElementById('winter-sale-bar')) return;
-  const bar = document.createElement('div');
-  bar.id = 'winter-sale-bar';
-  bar.innerHTML = `
-    <div class="wsb-track">
-      <span class="wsb-item">❄️ <strong>Winter Sale</strong> — use code <strong>WINTER30</strong> for 30% OFF one-time setup fee</span>
-      <span class="wsb-item">🎉 Monthly maintenance price stays the same — only the setup fee is discounted</span>
-      <span class="wsb-item">⏳ Limited-time offer — <a href="/pages/solutions/showcase.html">Apply coupon on any plan →</a></span>
-      <span class="wsb-item">❄️ <strong>Winter Sale</strong> — use code <strong>WINTER30</strong> for 30% OFF one-time setup fee</span>
-      <span class="wsb-item">🎉 Monthly maintenance price stays the same — only the setup fee is discounted</span>
-      <span class="wsb-item">⏳ Limited-time offer — <a href="/pages/solutions/showcase.html">Apply coupon on any plan →</a></span>
-    </div>`;
-  document.body.prepend(bar);
-  document.body.classList.add('has-winter-banner');
+/* ============================================================
+   WINTER ARC SALE — site-wide promotion config + helpers
+   Rule: a MANDATORY 30% off the one-time SETUP fee shown on
+   every plan, everywhere (home cards, solution pages, calculator,
+   booking) — no code needed for this part. On top of that, a
+   coupon code unlocks a further 20% off. Monthly maintenance is
+   never touched by either discount.
+
+   The "struck-through" price shown is the list price (current
+   price marked up by listInflatePct) so the 30% reads as a real
+   saving. This is a deliberate price-anchoring choice — flagged
+   to the business owner, who asked for it.
+
+   This single config + helper set is the only place the discount
+   math lives — every page renders through these so numbers can
+   never drift out of sync.
+   ============================================================ */
+const WINTER_SALE = {
+  active: true,
+  listInflatePct:  10,      // "was" price = current setup fee marked up by this much
+  saleDiscountPct: 30,      // mandatory, shown to every visitor, no code required
+  couponCode:      'WINTERARC20',
+  couponExtraPct:  20,      // extra off, stacked on the sale price, only after a valid coupon
+  label: 'Winter Arc Sale'
+};
+
+let _winterCouponApplied = false;
+
+/* The "was" price shown struck through */
+function winterListPrice(amount) {
+  if (!amount) return amount;
+  return Math.round((amount * (1 + WINTER_SALE.listInflatePct / 100)) / 10) * 10;
+}
+/* Mandatory sale price — everyone sees this, always */
+function winterSalePrice(amount) {
+  if (!amount) return amount;
+  return Math.round((winterListPrice(amount) * (1 - WINTER_SALE.saleDiscountPct / 100)) / 10) * 10;
+}
+/* Price after a valid coupon stacks its extra % on the sale price */
+function winterCouponPrice(amount) {
+  if (!amount) return amount;
+  return Math.round((winterSalePrice(amount) * (1 - WINTER_SALE.couponExtraPct / 100)) / 10) * 10;
+}
+/* Back-compat alias used by older calls — now returns the final price (coupon-aware) */
+function winterDiscount(amount) {
+  if (!WINTER_SALE.active || !amount) return amount;
+  return _winterCouponApplied ? winterCouponPrice(amount) : winterSalePrice(amount);
 }
 
-/* ---------- WINTER ARC SNOWFALL (site-wide ambient theme) ---------- */
-function renderWinterArcSnow() {
-  if (document.getElementById('winter-arc-snow')) return;
-  if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  const wrap = document.createElement('div');
-  wrap.id = 'winter-arc-snow';
-  wrap.setAttribute('aria-hidden', 'true');
-  const flakes = ['❄', '❅', '❆'];
-  let html = '';
-  for (let i = 0; i < 28; i++) {
-    const left  = (Math.random() * 100).toFixed(2);
-    const dur   = (8 + Math.random() * 10).toFixed(2);
-    const delay = (Math.random() * 12).toFixed(2);
-    const size  = (0.6 + Math.random() * 1.1).toFixed(2);
-    const flake = flakes[i % flakes.length];
-    html += `<span class="wa-flake" style="left:${left}%;animation-duration:${dur}s;animation-delay:-${delay}s;font-size:${size}rem;">${flake}</span>`;
-  }
-  wrap.innerHTML = html;
-  document.body.appendChild(wrap);
-  document.body.classList.add('winter-arc-theme');
+/* Pull a rupee amount out of a display string like '₹9,999' or '₹9,999/month' */
+function parseRupee(str) {
+  if (str === null || str === undefined) return null;
+  const n = parseInt(String(str).replace(/[^\d]/g, ''), 10);
+  return isNaN(n) ? null : n;
 }
+
+/* Inline markup: struck-through "was" price + current price + badge(s).
+   `amount` must be a plain number (rupees) — the TRUE current setup fee. */
+function winterPriceHTML(amount, extraCls) {
+  if (amount === null || amount === undefined) return '';
+  if (!WINTER_SALE.active) return '₹' + amount.toLocaleString('en-IN');
+  const list = winterListPrice(amount);
+  const sale = winterSalePrice(amount);
+  if (_winterCouponApplied) {
+    const withCoupon = winterCouponPrice(amount);
+    return `<span class="wp-wrap wp-coupon-active ${extraCls || ''}">` +
+      `<span class="wp-orig">₹${list.toLocaleString('en-IN')}</span>` +
+      `<span class="wp-new">₹${withCoupon.toLocaleString('en-IN')}</span>` +
+      `<span class="wp-badge">-${WINTER_SALE.saleDiscountPct}%</span>` +
+      `<span class="wp-badge wp-badge-coupon">+${WINTER_SALE.couponExtraPct}% coupon</span>` +
+      `</span>`;
+  }
+  return `<span class="wp-wrap ${extraCls || ''}">` +
+    `<span class="wp-orig">₹${list.toLocaleString('en-IN')}</span>` +
+    `<span class="wp-new">₹${sale.toLocaleString('en-IN')}</span>` +
+    `<span class="wp-badge">-${WINTER_SALE.saleDiscountPct}%</span>` +
+    `</span>`;
+}
+
+/* Same thing but for an already-formatted string like '₹9,999' */
+function winterPriceHTMLFromString(str, extraCls) {
+  const n = parseRupee(str);
+  return n === null ? (str || '') : winterPriceHTML(n, extraCls);
+}
+
+/* ---------- COUPON WIDGET (reusable, used on every price block) ---------- */
+function winterCouponWidgetHTML(idSuffix) {
+  idSuffix = idSuffix || '';
+  if (_winterCouponApplied) {
+    return `<div class="winter-coupon-box wc-unlocked" id="couponBox${idSuffix}">
+      <span class="wc-unlocked-msg">❄️ Coupon applied — extra ${WINTER_SALE.couponExtraPct}% off unlocked!</span>
+    </div>`;
+  }
+  return `
+<div class="winter-coupon-box" id="couponBox${idSuffix}">
+  <div class="wc-row">
+    <input type="text" class="wc-input" id="couponInput${idSuffix}" placeholder="Have a coupon code?" maxlength="24" autocomplete="off">
+    <button type="button" class="wc-btn" onclick="handleWinterCouponClick('${idSuffix}')">Apply</button>
+  </div>
+  <div class="wc-msg" id="couponMsg${idSuffix}"></div>
+</div>`;
+}
+
+function applyWinterCoupon(code) {
+  const ok = String(code || '').trim().toUpperCase() === WINTER_SALE.couponCode;
+  if (ok) _winterCouponApplied = true;
+  document.dispatchEvent(new CustomEvent('winter-coupon-changed', { detail: { applied: _winterCouponApplied, justApplied: ok } }));
+  return ok;
+}
+
+function handleWinterCouponClick(idSuffix) {
+  const input = document.getElementById('couponInput' + idSuffix);
+  const msg   = document.getElementById('couponMsg' + idSuffix);
+  if (!input) return;
+  const ok = applyWinterCoupon(input.value);
+  if (msg) {
+    if (ok) {
+      msg.innerHTML = `✅ Coupon applied! Extra ${WINTER_SALE.couponExtraPct}% off added.`;
+      msg.className = 'wc-msg wc-msg-ok wc-pop';
+    } else {
+      msg.innerHTML = `That code isn't valid.`;
+      msg.className = 'wc-msg wc-msg-err wc-shake';
+    }
+  }
+}
+
+function isWinterCouponApplied() { return _winterCouponApplied; }
+
+/* ---------- WINTER ARC BANNER ---------- */
+function renderWinterBanner() {
+  if (!WINTER_SALE.active || document.getElementById('winterBanner')) return;
+  const html = `
+<div id="winterBanner" class="winter-banner" role="region" aria-label="Winter Arc sale announcement">
+  <span class="winter-banner-text">❄️ <strong>Winter Arc is here</strong> — ${WINTER_SALE.saleDiscountPct}% OFF the one-time setup fee on all 12 website plans, guaranteed. Have a coupon? Apply it for ${WINTER_SALE.couponExtraPct}% extra off. Monthly maintenance stays the same.</span>
+  <div class="winter-banner-coupon">${winterCouponWidgetHTML('-banner')}</div>
+  <a href="/pages/booking.html" class="winter-banner-cta">Claim Offer →</a>
+  <button type="button" class="winter-banner-close" aria-label="Close banner" onclick="document.getElementById('winterBanner').remove()">✕</button>
+</div>`;
+  document.body.insertAdjacentHTML('afterbegin', html);
+}
+
+/* ---------- WINTER ARC SNOWFALL ACCENT ---------- */
+function renderSnowfall(count) {
+  if (!WINTER_SALE.active || document.getElementById('snowfallLayer')) return;
+  if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  count = count || (window.innerWidth < 640 ? 18 : 34);
+  let flakes = '';
+  for (let i = 0; i < count; i++) {
+    const left  = (Math.random() * 100).toFixed(1);
+    const dur   = (9 + Math.random() * 11).toFixed(1);
+    const delay = (Math.random() * 14).toFixed(1);
+    const size  = (6 + Math.random() * 11).toFixed(0);
+    const opac  = (0.25 + Math.random() * 0.5).toFixed(2);
+    flakes += `<span class="snowflake" style="left:${left}%;animation-duration:${dur}s;animation-delay:-${delay}s;font-size:${size}px;opacity:${opac}">❄</span>`;
+  }
+  document.body.insertAdjacentHTML('beforeend', `<div id="snowfallLayer" class="snowfall-layer winter-arc" aria-hidden="true">${flakes}</div>`);
+  document.body.classList.add('winter-arc-mode');
+}
+
+/* Refresh every coupon widget box on the page (whichever suffix it uses)
+   the moment a coupon is applied anywhere — banner, calculator, booking. */
+document.addEventListener('winter-coupon-changed', () => {
+  document.querySelectorAll('[id^="couponBox"]').forEach(box => {
+    const suffix = box.id.replace('couponBox', '');
+    box.outerHTML = winterCouponWidgetHTML(suffix);
+  });
+});
+
+window.WINTER_SALE                = WINTER_SALE;
+window.winterListPrice            = winterListPrice;
+window.winterSalePrice            = winterSalePrice;
+window.winterCouponPrice          = winterCouponPrice;
+window.winterDiscount             = winterDiscount;
+window.parseRupee                 = parseRupee;
+window.winterPriceHTML            = winterPriceHTML;
+window.winterPriceHTMLFromString  = winterPriceHTMLFromString;
+window.winterCouponWidgetHTML     = winterCouponWidgetHTML;
+window.applyWinterCoupon          = applyWinterCoupon;
+window.handleWinterCouponClick    = handleWinterCouponClick;
+window.isWinterCouponApplied      = isWinterCouponApplied;
 
 /* ---------- NAV ---------- */
 function renderNav(activePage) {
-  renderWinterSaleBanner();
-  renderWinterArcSnow();
   const linksHTML = NAV_LINKS.map(l => {
     const isAct = activePage && l.href.includes(activePage);
     const cls   = [l.highlight ? 'btn-nav' : '', isAct ? 'active' : ''].filter(Boolean).join(' ');
@@ -195,4 +334,6 @@ document.addEventListener('DOMContentLoaded', () => {
   renderNav(activePage);
   renderFooter();
   renderCookieBanner();
+  renderWinterBanner();
+  renderSnowfall();
 });

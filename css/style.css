@@ -206,100 +206,180 @@ footer {
   vertical-align: middle; margin-left: .35rem;
 }
 
-/* ── WINTER SALE BANNER (site-wide, snow/winter theme) ── */
-#winter-sale-bar {
-  position: sticky; top: 0; z-index: 1000;
-  overflow: hidden; white-space: nowrap;
-  background: linear-gradient(90deg, #0b3d91, #1565c0 50%, #0b3d91);
+/* ============================================================
+   WINTER SALE — banner, price badges, snowfall accent
+   ============================================================ */
+
+/* ── Site-wide announcement banner ── */
+.winter-banner {
+  position: relative; z-index: 60;
+  display: flex; align-items: center; justify-content: center; gap: .75rem;
+  flex-wrap: wrap;
+  padding: .55rem 2.5rem .55rem 1rem;
+  background: linear-gradient(90deg, #0b3a82, #0052CC 50%, #0b3a82);
   background-size: 200% 100%;
-  animation: wsb-shimmer 6s linear infinite;
-  color: #fff; font-size: .82rem; font-weight: 600;
-  padding: .5rem 0; border-bottom: 2px solid #e8f3ff;
+  animation: winterBannerShift 8s ease-in-out infinite;
+  color: #fff; font-size: .82rem; line-height: 1.4; text-align: center;
 }
-.wsb-track {
-  display: inline-flex; gap: 3.5rem;
-  animation: wsb-scroll 22s linear infinite;
-  padding-left: 100%;
+@keyframes winterBannerShift {
+  0%, 100% { background-position: 0% 50%; }
+  50%      { background-position: 100% 50%; }
 }
-.wsb-item { display: inline-flex; align-items: center; gap: .35rem; }
-.wsb-item a { color: #ffe9a8; text-decoration: underline; font-weight: 700; }
-.wsb-item strong { color: #ffe9a8; }
-@keyframes wsb-scroll { from { transform: translateX(0); } to { transform: translateX(-100%); } }
-@keyframes wsb-shimmer { 0% { background-position: 0% 0; } 100% { background-position: 200% 0; } }
-body.has-winter-banner nav[role="navigation"] { top: 0; }
-@media (prefers-reduced-motion: reduce) {
-  .wsb-track { animation: none; padding-left: 1rem; }
-  #winter-sale-bar { animation: none; }
+.winter-banner-text strong { color: #FFD166; }
+.winter-banner-cta {
+  display: inline-block; flex-shrink: 0;
+  background: #FFD166; color: #0b1e3f; font-weight: 700;
+  padding: .3rem .75rem; border-radius: 99px; text-decoration: none;
+  font-size: .8rem; white-space: nowrap;
+  transition: transform .15s;
 }
-
-/* ── DISCOUNT PRICE DISPLAY (real coupon-based discount, e.g. WINTER30) ── */
-.price-was { text-decoration: line-through; opacity: .6; font-weight: 500; margin-right: .4rem; }
-.price-now { color: #16A34A; font-weight: 800; }
-.discount-badge {
-  display: inline-block; background: #dc2626; color: #fff;
-  font-size: .62rem; font-weight: 800; letter-spacing: .03em;
-  border-radius: 99px; padding: .12rem .5rem; margin-left: .4rem;
-  vertical-align: middle; text-transform: uppercase;
+.winter-banner-cta:hover { transform: scale(1.05); }
+.winter-banner-close {
+  position: absolute; right: .6rem; top: 50%; transform: translateY(-50%);
+  background: transparent; border: 0; color: rgba(255,255,255,.75);
+  font-size: .85rem; cursor: pointer; line-height: 1; padding: .25rem;
+}
+.winter-banner-close:hover { color: #fff; }
+@media (max-width: 640px) {
+  .winter-banner { font-size: .74rem; padding: .5rem 2.2rem .5rem .6rem; }
 }
 
-/* ── COUPON BOX ── */
-.coupon-box {
-  display: flex; gap: .5rem; margin-top: .75rem;
+/* ── Hero badge on homepage ── */
+.hero-winter-badge {
+  display: inline-flex; align-items: center; gap: .4rem;
+  background: rgba(0,82,204,.08); border: 1px solid rgba(0,82,204,.25);
+  color: #0052CC; font-weight: 700; font-size: .82rem;
+  padding: .35rem .85rem; border-radius: 99px; margin: .6rem 0 1rem;
+  animation: winterBadgePulse 2.4s ease-in-out infinite;
 }
-.coupon-box input {
-  flex: 1; min-width: 0; padding: .55rem .75rem;
-  border: 1px solid var(--border, #d7e0ea); border-radius: 8px;
-  font-size: .85rem; text-transform: uppercase;
+@keyframes winterBadgePulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(0,82,204,.25); }
+  50%      { box-shadow: 0 0 0 6px rgba(0,82,204,0); }
 }
-.coupon-apply-btn { padding: .55rem 1rem; font-size: .85rem; white-space: nowrap; }
-.coupon-result { margin-top: .5rem; font-size: .85rem; min-height: 1.2em; }
-.coupon-valid { color: #16A34A; font-weight: 700; }
-.coupon-invalid { color: #dc2626; font-weight: 600; }
-.coupon-pop { display: inline-block; animation: coupon-pop .45s ease; }
-@keyframes coupon-pop {
-  0%   { transform: scale(0.7); opacity: 0; }
-  60%  { transform: scale(1.08); opacity: 1; }
-  100% { transform: scale(1); }
-}
-@media (prefers-reduced-motion: reduce) { .coupon-pop { animation: none; } }
 
-/* ── WINTER ARC THEME (site-wide ambient snowfall + icy accents) ── */
-#winter-arc-snow {
-  position: fixed; inset: 0; z-index: 2; pointer-events: none;
+/* ── Struck-through original + discounted price + badge (reused everywhere) ── */
+.wp-wrap { display: inline-flex; align-items: center; gap: .4em; flex-wrap: wrap; }
+.wp-orig {
+  color: #94A3B8; text-decoration: line-through; font-weight: 500;
+  font-size: .8em;
+}
+.wp-new { color: inherit; font-weight: 800; }
+.wp-badge {
+  background: #DC2626; color: #fff; font-weight: 700;
+  font-size: .62em; padding: .12em .5em; border-radius: 99px;
+  letter-spacing: .02em; white-space: nowrap;
+  animation: winterBadgePop 1.8s ease-in-out infinite;
+}
+@keyframes winterBadgePop {
+  0%, 100% { transform: scale(1); }
+  50%      { transform: scale(1.08); }
+}
+.wp-wrap.wp-sm .wp-badge { font-size: .68em; }
+
+/* Price-val inside the dark calculator card needs lighter "original" tone */
+.cpro-price-val .wp-orig { color: rgba(255,255,255,.45); }
+.cpro-winter-chip {
+  display: inline-block; margin-left: .4rem; font-size: .62rem; font-weight: 700;
+  background: rgba(255,209,102,.15); color: #FFD166;
+  border: 1px solid rgba(255,209,102,.4);
+  border-radius: 99px; padding: .1rem .5rem; vertical-align: middle;
+}
+.sol-hero-winter-tag {
+  display: inline-block; margin: .6rem 0 0; font-size: .82rem; font-weight: 600;
+  color: #DC2626;
+}
+
+/* ── Subtle snowfall accent ── */
+.snowfall-layer {
+  position: fixed; inset: 0; pointer-events: none; z-index: 1;
   overflow: hidden;
 }
-.wa-flake {
-  position: absolute; top: -10%; color: #bfe3ff; opacity: .55;
-  text-shadow: 0 0 4px rgba(191,227,255,.8);
-  animation-name: wa-fall; animation-timing-function: linear; animation-iteration-count: infinite;
-  will-change: transform;
+.snowflake {
+  position: absolute; top: -5%; color: #fff;
+  text-shadow: 0 0 4px rgba(0,82,204,.25);
+  animation-name: snowfallDrop;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
 }
-@keyframes wa-fall {
-  0%   { transform: translateY(-10vh) translateX(0) rotate(0deg); }
-  50%  { transform: translateY(55vh) translateX(18px) rotate(180deg); }
-  100% { transform: translateY(110vh) translateX(-10px) rotate(360deg); }
-}
-body.winter-arc-theme {
-  background-image:
-    radial-gradient(ellipse at top, rgba(224, 242, 255, 0.55) 0%, rgba(255,255,255,0) 55%);
-}
-body.winter-arc-theme nav[role="navigation"] {
-  border-bottom: 1px solid #cfe8ff;
-}
-body.winter-arc-theme .btn-primary {
-  box-shadow: 0 0 0 2px rgba(191,227,255,.5), 0 4px 14px rgba(21,101,192,.25);
-}
-body.winter-arc-theme .sol-home-card,
-body.winter-arc-theme .sol-price-card,
-body.winter-arc-theme .cpro-summary-inner {
-  border: 1px solid #d9edff;
-  box-shadow: 0 2px 18px rgba(21,101,192,.08);
+@keyframes snowfallDrop {
+  0%   { transform: translateY(0) translateX(0) rotate(0deg); }
+  50%  { transform: translateY(50vh) translateX(12px) rotate(180deg); }
+  100% { transform: translateY(105vh) translateX(-10px) rotate(360deg); }
 }
 @media (prefers-reduced-motion: reduce) {
-  #winter-arc-snow { display: none; }
+  .snowfall-layer, .hero-winter-badge, .wp-badge, .winter-banner { animation: none !important; }
 }
-@media (max-width: 600px) {
-  #winter-arc-snow { opacity: .7; }
+@media (max-width: 640px) {
+  .snowfall-layer .snowflake:nth-child(n+13) { display: none; }
 }
 
-.price-was-sm { text-decoration: line-through; opacity: .5; font-size: .72em; margin-right: .3rem; }
+/* ============================================================
+   WINTER ARC — coupon widget + extra badges + frost mode
+   ============================================================ */
+.winter-coupon-box { margin: .75rem 0; }
+.wc-row { display: flex; gap: .4rem; }
+.wc-input {
+  flex: 1; min-width: 0; padding: .5rem .7rem; border-radius: 8px;
+  border: 1px solid #CBD5E1; font-size: .85rem; background: #fff; color: #0f172a;
+}
+.wc-input:focus { outline: 2px solid #0052CC; outline-offset: 1px; }
+.wc-btn {
+  flex-shrink: 0; background: #0052CC; color: #fff; border: 0; font-weight: 700;
+  padding: .5rem 1rem; border-radius: 8px; cursor: pointer; font-size: .82rem;
+  transition: transform .15s, background .15s;
+}
+.wc-btn:hover { background: #003d99; transform: translateY(-1px); }
+.wc-msg { margin-top: .4rem; font-size: .78rem; font-weight: 600; min-height: 1.1em; }
+.wc-msg-ok  { color: #16A34A; }
+.wc-msg-err { color: #DC2626; }
+.wc-unlocked {
+  display: flex; align-items: center; gap: .4rem;
+  background: rgba(22,163,74,.08); border: 1px solid rgba(22,163,74,.3);
+  color: #16A34A; font-weight: 700; font-size: .82rem;
+  padding: .55rem .8rem; border-radius: 8px;
+}
+@keyframes wcPop {
+  0%   { transform: scale(1); }
+  30%  { transform: scale(1.12); }
+  60%  { transform: scale(0.98); }
+  100% { transform: scale(1); }
+}
+.wc-pop { animation: wcPop .5s ease; }
+@keyframes wcShake {
+  0%, 100% { transform: translateX(0); }
+  20%      { transform: translateX(-4px); }
+  40%      { transform: translateX(4px); }
+  60%      { transform: translateX(-3px); }
+  80%      { transform: translateX(3px); }
+}
+.wc-shake { animation: wcShake .4s ease; }
+
+.wp-badge-coupon {
+  background: #16A34A;
+  animation: wcPop .5s ease;
+}
+.wp-coupon-active .wp-badge { background: #94A3B8; } /* the mandatory 30% badge steps back once coupon stacks on top */
+
+/* Banner layout when it holds the mini coupon field too */
+.winter-banner { flex-direction: column; padding: .7rem 2.5rem .8rem 1rem; gap: .5rem; }
+.winter-banner-coupon { width: 100%; max-width: 360px; }
+.winter-banner-coupon .winter-coupon-box { margin: 0; }
+.winter-banner-coupon .wc-msg { color: #FFD166; }
+.winter-banner-coupon .wc-unlocked { background: rgba(255,255,255,.12); border-color: rgba(255,255,255,.3); color: #fff; }
+@media (min-width: 900px) {
+  .winter-banner { flex-direction: row; flex-wrap: wrap; }
+}
+
+/* Frost / "Winter Arc" ambient mode — subtle site-wide cue once snowfall is live */
+body.winter-arc-mode {
+  background-image: radial-gradient(ellipse at top, rgba(0,82,204,.05), transparent 55%);
+}
+body.winter-arc-mode .hero,
+body.winter-arc-mode .cpro-section {
+  position: relative;
+}
+body.winter-arc-mode .hero::after {
+  content: ''; position: absolute; inset: 0; pointer-events: none;
+  background: linear-gradient(180deg, rgba(224,242,254,.35), transparent 40%);
+  z-index: 0;
+}
