@@ -32,8 +32,18 @@ document.addEventListener('DOMContentLoaded', () => {
   const products     = params.get('products');
   const categories   = params.get('categories');
   const seo          = params.get('seo');
-  const coupon       = params.get('coupon');
-  const setupOriginal = params.get('setup_price_original');
+  const coupon         = params.get('coupon');
+  const setupPresale    = params.get('setup_price_presale');
+  const setupSale       = params.get('setup_price_sale');
+
+  let setupHTML;
+  if (coupon && setupSale && setupPresale) {
+    setupHTML = `<span class="price-was">₹${parseInt(setupPresale).toLocaleString('en-IN')}</span><span class="price-now coupon-pop">₹${parseInt(setupPrice).toLocaleString('en-IN')}</span><span class="discount-badge">30%+20% OFF</span>`;
+  } else if (setupPresale) {
+    setupHTML = `<span class="price-was">₹${parseInt(setupPresale).toLocaleString('en-IN')}</span><span class="price-now">₹${parseInt(setupPrice).toLocaleString('en-IN')}</span><span class="discount-badge">WINTER ARC −30%</span>`;
+  } else {
+    setupHTML = `₹${parseInt(setupPrice).toLocaleString('en-IN')}`;
+  }
 
   if (setupPrice && monthlyPrice) {
     const summaryBox = document.createElement('div');
@@ -41,11 +51,7 @@ document.addEventListener('DOMContentLoaded', () => {
     summaryBox.innerHTML = `
       <div class="cbs-title">📋 Your Selected Plan</div>
       <div class="cbs-rows">
-        <div class="cbs-row"><span>One-time setup</span><strong>${
-          coupon && setupOriginal
-            ? `<span class="price-was">₹${parseInt(setupOriginal).toLocaleString('en-IN')}</span><span class="price-now">₹${parseInt(setupPrice).toLocaleString('en-IN')}</span><span class="discount-badge">${coupon}</span>`
-            : `₹${parseInt(setupPrice).toLocaleString('en-IN')}`
-        }</strong></div>
+        <div class="cbs-row"><span>One-time setup</span><strong>${setupHTML}</strong></div>
         <div class="cbs-row"><span>Monthly maintenance</span><strong>₹${parseInt(monthlyPrice).toLocaleString('en-IN')}/mo</strong></div>
         ${addons && addons !== 'Base plan only' ? `<div class="cbs-row cbs-addons"><span>Add-ons</span><strong>${addons}</strong></div>` : ''}
         ${products ? `<div class="cbs-row"><span>Products</span><strong>${products}</strong></div>` : ''}

@@ -35,9 +35,32 @@ function renderWinterSaleBanner() {
   document.body.classList.add('has-winter-banner');
 }
 
+/* ---------- WINTER ARC SNOWFALL (site-wide ambient theme) ---------- */
+function renderWinterArcSnow() {
+  if (document.getElementById('winter-arc-snow')) return;
+  if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const wrap = document.createElement('div');
+  wrap.id = 'winter-arc-snow';
+  wrap.setAttribute('aria-hidden', 'true');
+  const flakes = ['❄', '❅', '❆'];
+  let html = '';
+  for (let i = 0; i < 28; i++) {
+    const left  = (Math.random() * 100).toFixed(2);
+    const dur   = (8 + Math.random() * 10).toFixed(2);
+    const delay = (Math.random() * 12).toFixed(2);
+    const size  = (0.6 + Math.random() * 1.1).toFixed(2);
+    const flake = flakes[i % flakes.length];
+    html += `<span class="wa-flake" style="left:${left}%;animation-duration:${dur}s;animation-delay:-${delay}s;font-size:${size}rem;">${flake}</span>`;
+  }
+  wrap.innerHTML = html;
+  document.body.appendChild(wrap);
+  document.body.classList.add('winter-arc-theme');
+}
+
 /* ---------- NAV ---------- */
 function renderNav(activePage) {
   renderWinterSaleBanner();
+  renderWinterArcSnow();
   const linksHTML = NAV_LINKS.map(l => {
     const isAct = activePage && l.href.includes(activePage);
     const cls   = [l.highlight ? 'btn-nav' : '', isAct ? 'active' : ''].filter(Boolean).join(' ');

@@ -262,3 +262,44 @@ body.has-winter-banner nav[role="navigation"] { top: 0; }
   100% { transform: scale(1); }
 }
 @media (prefers-reduced-motion: reduce) { .coupon-pop { animation: none; } }
+
+/* ── WINTER ARC THEME (site-wide ambient snowfall + icy accents) ── */
+#winter-arc-snow {
+  position: fixed; inset: 0; z-index: 2; pointer-events: none;
+  overflow: hidden;
+}
+.wa-flake {
+  position: absolute; top: -10%; color: #bfe3ff; opacity: .55;
+  text-shadow: 0 0 4px rgba(191,227,255,.8);
+  animation-name: wa-fall; animation-timing-function: linear; animation-iteration-count: infinite;
+  will-change: transform;
+}
+@keyframes wa-fall {
+  0%   { transform: translateY(-10vh) translateX(0) rotate(0deg); }
+  50%  { transform: translateY(55vh) translateX(18px) rotate(180deg); }
+  100% { transform: translateY(110vh) translateX(-10px) rotate(360deg); }
+}
+body.winter-arc-theme {
+  background-image:
+    radial-gradient(ellipse at top, rgba(224, 242, 255, 0.55) 0%, rgba(255,255,255,0) 55%);
+}
+body.winter-arc-theme nav[role="navigation"] {
+  border-bottom: 1px solid #cfe8ff;
+}
+body.winter-arc-theme .btn-primary {
+  box-shadow: 0 0 0 2px rgba(191,227,255,.5), 0 4px 14px rgba(21,101,192,.25);
+}
+body.winter-arc-theme .sol-home-card,
+body.winter-arc-theme .sol-price-card,
+body.winter-arc-theme .cpro-summary-inner {
+  border: 1px solid #d9edff;
+  box-shadow: 0 2px 18px rgba(21,101,192,.08);
+}
+@media (prefers-reduced-motion: reduce) {
+  #winter-arc-snow { display: none; }
+}
+@media (max-width: 600px) {
+  #winter-arc-snow { opacity: .7; }
+}
+
+.price-was-sm { text-decoration: line-through; opacity: .5; font-size: .72em; margin-right: .3rem; }
