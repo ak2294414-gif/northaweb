@@ -32,40 +32,36 @@ document.addEventListener('DOMContentLoaded', () => {
   const products     = params.get('products');
   const categories   = params.get('categories');
   const seo          = params.get('seo');
+  const coupon         = params.get('coupon');
+  const setupPresale    = params.get('setup_price_presale');
+  const setupSale       = params.get('setup_price_sale');
+
+  let setupHTML;
+  if (coupon && setupSale && setupPresale) {
+    setupHTML = `<span class="price-was">₹${parseInt(setupPresale).toLocaleString('en-IN')}</span><span class="price-now coupon-pop">₹${parseInt(setupPrice).toLocaleString('en-IN')}</span><span class="discount-badge">30%+20% OFF</span>`;
+  } else if (setupPresale) {
+    setupHTML = `<span class="price-was">₹${parseInt(setupPresale).toLocaleString('en-IN')}</span><span class="price-now">₹${parseInt(setupPrice).toLocaleString('en-IN')}</span><span class="discount-badge">WINTER ARC −30%</span>`;
+  } else {
+    setupHTML = `₹${parseInt(setupPrice).toLocaleString('en-IN')}`;
+  }
 
   if (setupPrice && monthlyPrice) {
-    const baseSetup = parseInt(setupPrice, 10); // already includes the mandatory 30% Winter Arc sale
     const summaryBox = document.createElement('div');
     summaryBox.className = 'calc-booking-summary';
     summaryBox.innerHTML = `
-      <div class="cbs-title">📋 Your Selected Plan ${window.WINTER_SALE && window.WINTER_SALE.active ? '<span class="cpro-winter-chip">❄️ Winter Arc — 30% off applied</span>' : ''}</div>
+      <div class="cbs-title">📋 Your Selected Plan</div>
       <div class="cbs-rows">
-        <div class="cbs-row"><span>One-time setup</span><strong id="cbs-setup-amount">₹${baseSetup.toLocaleString('en-IN')}</strong></div>
+        <div class="cbs-row"><span>One-time setup</span><strong>${setupHTML}</strong></div>
         <div class="cbs-row"><span>Monthly maintenance</span><strong>₹${parseInt(monthlyPrice).toLocaleString('en-IN')}/mo</strong></div>
         ${addons && addons !== 'Base plan only' ? `<div class="cbs-row cbs-addons"><span>Add-ons</span><strong>${addons}</strong></div>` : ''}
         ${products ? `<div class="cbs-row"><span>Products</span><strong>${products}</strong></div>` : ''}
         ${categories ? `<div class="cbs-row"><span>Categories</span><strong>${categories}</strong></div>` : ''}
         ${seo === '1' ? `<div class="cbs-row"><span>Local SEO</span><strong>Included ✓</strong></div>` : ''}
       </div>
-      ${window.winterCouponWidgetHTML ? window.winterCouponWidgetHTML('-booking') : ''}
       <p class="cbs-note">We'll confirm this exact quote when Ankur calls you.</p>`;
 
     const form = document.getElementById('bookingForm');
     if (form) form.insertBefore(summaryBox, form.firstChild);
-
-    // Coupon on the booking page stacks its extra % straight onto the
-    // already sale-priced setup fee shown above.
-    document.addEventListener('winter-coupon-changed', (e) => {
-      const amountEl = document.getElementById('cbs-setup-amount');
-      const box      = document.getElementById('couponBox-booking');
-      if (box && window.winterCouponWidgetHTML) box.outerHTML = window.winterCouponWidgetHTML('-booking');
-      if (amountEl && e.detail && e.detail.applied) {
-        const extraPct = window.WINTER_SALE ? window.WINTER_SALE.couponExtraPct : 20;
-        const newAmount = Math.round((baseSetup * (1 - extraPct / 100)) / 10) * 10;
-        amountEl.innerHTML = `<span class="wp-orig">₹${baseSetup.toLocaleString('en-IN')}</span> ₹${newAmount.toLocaleString('en-IN')} <span class="wp-badge wp-badge-coupon">+${extraPct}% coupon</span>`;
-        amountEl.classList.add('wc-pop');
-      }
-    });
   }
 });
 

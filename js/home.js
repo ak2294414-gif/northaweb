@@ -2,19 +2,21 @@
    NorthWeb Co. — Homepage JavaScript
    ============================================================ */
 
+/* Winter Arc Sale: every plan's one-time setup fee is automatically 30% off (shown was/now below).
+   An additional coupon code (WINTERARC20) stacks a further 20% off on the solution page calculator. */
 const HOME_SOLUTIONS = [
-  { key: 'showcase',   icon: '🛍️', title: 'Collection Showcase', desc: 'For any store or brand that needs to show products online', price: 'From ₹7,999',  accent: '#0052CC' },
-  { key: 'ecommerce',  icon: '🛒', title: 'D2C E-commerce Store',  desc: 'Full online shop with cart, checkout & UPI payment',       price: 'From ₹29,999', accent: '#E8820C' },
-  { key: 'restaurant', icon: '🍽️', title: 'Restaurant / Cafe',    desc: 'Digital menu, gallery, reservations, location',            price: 'From ₹9,999',  accent: '#16A34A' },
-  { key: 'business',   icon: '🏢', title: 'Business / Corporate',  desc: 'Professional company presence that builds credibility',    price: 'From ₹11,999', accent: '#7C3AED' },
-  { key: 'portfolio',  icon: '🎨', title: 'Portfolio Website',     desc: 'Showcase your work and attract better clients',            price: 'From ₹5,999',  accent: '#DB2777' },
-  { key: 'realestate', icon: '🏠', title: 'Real Estate / Property',desc: 'Property listings, photos, enquiry forms',                 price: 'From ₹17,999', accent: '#0891B2' },
-  { key: 'education',  icon: '📚', title: 'Educational / Coaching',desc: 'Courses, enrollment, faculty profiles, schedule',          price: 'From ₹14,999', accent: '#D97706' },
-  { key: 'gym',        icon: '💪', title: 'Gym / Fitness Studio',  desc: 'Membership plans, class schedule, trainer profiles',       price: 'From ₹9,999',  accent: '#DC2626' },
-  { key: 'salon',      icon: '💅', title: 'Salon / Beauty Parlor', desc: 'Services menu, gallery, appointment booking',             price: 'From ₹7,999',  accent: '#EC4899' },
-  { key: 'medical',    icon: '🏥', title: 'Clinic / Medical',      desc: 'Doctor profiles, appointments, services listing',          price: 'From ₹11,999', accent: '#0D9488' },
-  { key: 'event',      icon: '🎉', title: 'Event / Wedding',       desc: 'RSVP, schedule, countdown, gallery, packages',            price: 'From ₹9,999',  accent: '#6D28D9' },
-  { key: 'hotel',      icon: '🏨', title: 'Hotel / Homestay / PG', desc: 'Room listings, amenities, booking inquiry',                price: 'From ₹17,999', accent: '#1D4ED8' },
+  { key: 'showcase',   icon: '🛍️', title: 'Collection Showcase', desc: 'For any store or brand that needs to show products online', priceWas: 'From ₹7,999',  price: 'From ₹5,600',  accent: '#0052CC' },
+  { key: 'ecommerce',  icon: '🛒', title: 'D2C E-commerce Store',  desc: 'Full online shop with cart, checkout & UPI payment',       priceWas: 'From ₹29,999', price: 'From ₹21,000', accent: '#E8820C' },
+  { key: 'restaurant', icon: '🍽️', title: 'Restaurant / Cafe',    desc: 'Digital menu, gallery, reservations, location',            priceWas: 'From ₹9,999',  price: 'From ₹7,000',  accent: '#16A34A' },
+  { key: 'business',   icon: '🏢', title: 'Business / Corporate',  desc: 'Professional company presence that builds credibility',    priceWas: 'From ₹11,999', price: 'From ₹8,400',  accent: '#7C3AED' },
+  { key: 'portfolio',  icon: '🎨', title: 'Portfolio Website',     desc: 'Showcase your work and attract better clients',            priceWas: 'From ₹5,999',  price: 'From ₹4,200',  accent: '#DB2777' },
+  { key: 'realestate', icon: '🏠', title: 'Real Estate / Property',desc: 'Property listings, photos, enquiry forms',                 priceWas: 'From ₹17,999', price: 'From ₹12,600', accent: '#0891B2' },
+  { key: 'education',  icon: '📚', title: 'Educational / Coaching',desc: 'Courses, enrollment, faculty profiles, schedule',          priceWas: 'From ₹14,999', price: 'From ₹10,500', accent: '#D97706' },
+  { key: 'gym',        icon: '💪', title: 'Gym / Fitness Studio',  desc: 'Membership plans, class schedule, trainer profiles',       priceWas: 'From ₹9,999',  price: 'From ₹7,000',  accent: '#DC2626' },
+  { key: 'salon',      icon: '💅', title: 'Salon / Beauty Parlor', desc: 'Services menu, gallery, appointment booking',             priceWas: 'From ₹7,999',  price: 'From ₹5,600',  accent: '#EC4899' },
+  { key: 'medical',    icon: '🏥', title: 'Clinic / Medical',      desc: 'Doctor profiles, appointments, services listing',          priceWas: 'From ₹11,999', price: 'From ₹8,400',  accent: '#0D9488' },
+  { key: 'event',      icon: '🎉', title: 'Event / Wedding',       desc: 'RSVP, schedule, countdown, gallery, packages',            priceWas: 'From ₹9,999',  price: 'From ₹7,000',  accent: '#6D28D9' },
+  { key: 'hotel',      icon: '🏨', title: 'Hotel / Homestay / PG', desc: 'Room listings, amenities, booking inquiry',                priceWas: 'From ₹17,999', price: 'From ₹12,600', accent: '#1D4ED8' },
 ];
 
 /* All 12 live demos on domeweb.shop */
@@ -133,23 +135,17 @@ const HOME_DEMOS = [
 function renderSolutionCards() {
   const grid = document.getElementById('solutionsGrid');
   if (!grid) return;
-  grid.innerHTML = HOME_SOLUTIONS.map(s => {
-    const amount   = window.parseRupee ? window.parseRupee(s.price) : null;
-    const priceTag = amount && window.winterPriceHTML
-      ? `From ${window.winterPriceHTML(amount, 'wp-sm')}`
-      : s.price;
-    return `
+  grid.innerHTML = HOME_SOLUTIONS.map(s => `
     <a href="pages/solutions/${s.key}.html" class="sol-home-card" style="--card-accent:${s.accent}">
       <span class="shc-icon">${s.icon}</span>
       <div class="shc-title">${s.title}</div>
       <div class="shc-desc">${s.desc}</div>
       <div class="shc-footer">
-        <span class="shc-price">${priceTag}</span>
+        <span class="shc-price"><span class="price-was">${s.priceWas}</span><span class="price-now">${s.price}</span><span class="discount-badge">30% OFF</span></span>
         <span class="shc-arrow">→</span>
       </div>
     </a>
-  `;
-  }).join('');
+  `).join('');
 }
 
 /* ---------- RENDER DEMO GRID ---------- */
@@ -174,6 +170,3 @@ document.addEventListener('DOMContentLoaded', () => {
   renderSolutionCards();
   renderDemoGrid();
 });
-
-/* Keep homepage plan cards in sync if a coupon gets applied (e.g. via the banner) */
-document.addEventListener('winter-coupon-changed', renderSolutionCards);
