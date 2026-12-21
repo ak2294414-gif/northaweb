@@ -17,19 +17,6 @@ const EMAIL      = 'northwebco.shop@gmail.com';
 /* All paths are now root-relative — base-detect.js handles GitHub Pages */
 function getRelHref(path) { return path; }
 
-/* ---------- SALE STRIP (minimal, no seasonal decoration) ---------- */
-function renderSaleStrip() {
-  if (document.getElementById('sale-strip')) return;
-  const bar = document.createElement('div');
-  bar.id = 'sale-strip';
-  bar.innerHTML = `
-    <div class="ss-content">
-      <span class="ss-dot" aria-hidden="true"></span>
-      <span class="ss-text"><strong>30% off</strong> every plan's one-time setup fee — applied automatically, no code needed.</span>
-    </div>`;
-  document.body.prepend(bar);
-  document.body.classList.add('has-sale-strip');
-}
 
 /* ---------- SCROLL-REVEAL (subtle fade/lift-in as sections enter view) ---------- */
 function initScrollReveal() {
@@ -53,7 +40,6 @@ function initScrollReveal() {
 
 /* ---------- NAV ---------- */
 function renderNav(activePage) {
-  renderSaleStrip();
   document.addEventListener('DOMContentLoaded', initScrollReveal);
   if (document.readyState !== 'loading') initScrollReveal();
   const linksHTML = NAV_LINKS.map(l => {

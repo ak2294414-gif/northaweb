@@ -186,10 +186,10 @@ _s.textContent = `
 @keyframes spin { to { transform: rotate(360deg); } }
 .field-lock-note { display:block; font-size:.75rem; color:var(--blue); margin-top:.25rem; }
 .calc-booking-summary {
-  background: #f0f7ff; border: 1.5px solid #bcd4f8; border-radius: 12px;
+  background: #F5F4E6; border: 1.5px solid #D4D5B3; border-radius: 12px;
   padding: 1.2rem 1.4rem; margin-bottom: 1.5rem;
 }
-.cbs-title { font-family:'Plus Jakarta Sans',sans-serif; font-weight:700; font-size:.92rem; margin-bottom:.8rem; color:#0052CC; }
+.cbs-title { font-family:'Plus Jakarta Sans',sans-serif; font-weight:700; font-size:.92rem; margin-bottom:.8rem; color:#58633D; }
 .cbs-rows { display:flex; flex-direction:column; gap:.4rem; }
 .cbs-row { display:flex; justify-content:space-between; font-size:.85rem; color:#444; }
 .cbs-row strong { color:#111; }

@@ -21,18 +21,18 @@ const PLAN_ICONS = {
   hotel:      '<svg viewBox="0 0 24 24"><path d="M3 21V7a2 2 0 0 1 2-2h4v16M9 21h12v-7H9"/><path d="M13 11h4M13 15h4"/></svg>',
 };
 const HOME_SOLUTIONS = [
-  { key: 'showcase',   title: 'Collection Showcase', desc: 'For any store or brand that needs to show products online', priceWas: 'From ₹7,999',  price: 'From ₹5,600',  accent: '#0052CC' },
+  { key: 'showcase',   title: 'Collection Showcase', desc: 'For any store or brand that needs to show products online', priceWas: 'From ₹7,999',  price: 'From ₹5,600',  accent: '#58633D' },
   { key: 'ecommerce',  title: 'D2C E-commerce Store',  desc: 'Full online shop with cart, checkout & UPI payment',       priceWas: 'From ₹29,999', price: 'From ₹21,000', accent: '#E8820C' },
   { key: 'restaurant', title: 'Restaurant / Cafe',    desc: 'Digital menu, gallery, reservations, location',            priceWas: 'From ₹9,999',  price: 'From ₹7,000',  accent: '#16A34A' },
-  { key: 'business',   title: 'Business / Corporate',  desc: 'Professional company presence that builds credibility',    priceWas: 'From ₹11,999', price: 'From ₹8,400',  accent: '#7C3AED' },
-  { key: 'portfolio',  title: 'Portfolio Website',     desc: 'Showcase your work and attract better clients',            priceWas: 'From ₹5,999',  price: 'From ₹4,200',  accent: '#DB2777' },
-  { key: 'realestate', title: 'Real Estate / Property',desc: 'Property listings, photos, enquiry forms',                 priceWas: 'From ₹17,999', price: 'From ₹12,600', accent: '#0891B2' },
+  { key: 'business',   title: 'Business / Corporate',  desc: 'Professional company presence that builds credibility',    priceWas: 'From ₹11,999', price: 'From ₹8,400',  accent: '#868B62' },
+  { key: 'portfolio',  title: 'Portfolio Website',     desc: 'Showcase your work and attract better clients',            priceWas: 'From ₹5,999',  price: 'From ₹4,200',  accent: '#727850' },
+  { key: 'realestate', title: 'Real Estate / Property',desc: 'Property listings, photos, enquiry forms',                 priceWas: 'From ₹17,999', price: 'From ₹12,600', accent: '#505C38' },
   { key: 'education',  title: 'Educational / Coaching',desc: 'Courses, enrollment, faculty profiles, schedule',          priceWas: 'From ₹14,999', price: 'From ₹10,500', accent: '#D97706' },
   { key: 'gym',        title: 'Gym / Fitness Studio',  desc: 'Membership plans, class schedule, trainer profiles',       priceWas: 'From ₹9,999',  price: 'From ₹7,000',  accent: '#DC2626' },
-  { key: 'salon',      title: 'Salon / Beauty Parlor', desc: 'Services menu, gallery, appointment booking',             priceWas: 'From ₹7,999',  price: 'From ₹5,600',  accent: '#EC4899' },
+  { key: 'salon',      title: 'Salon / Beauty Parlor', desc: 'Services menu, gallery, appointment booking',             priceWas: 'From ₹7,999',  price: 'From ₹5,600',  accent: '#8D9269' },
   { key: 'medical',    title: 'Clinic / Medical',      desc: 'Doctor profiles, appointments, services listing',          priceWas: 'From ₹11,999', price: 'From ₹8,400',  accent: '#0D9488' },
-  { key: 'event',      title: 'Event / Wedding',       desc: 'RSVP, schedule, countdown, gallery, packages',            priceWas: 'From ₹9,999',  price: 'From ₹7,000',  accent: '#6D28D9' },
-  { key: 'hotel',      title: 'Hotel / Homestay / PG', desc: 'Room listings, amenities, booking inquiry',                priceWas: 'From ₹17,999', price: 'From ₹12,600', accent: '#1D4ED8' },
+  { key: 'event',      title: 'Event / Wedding',       desc: 'RSVP, schedule, countdown, gallery, packages',            priceWas: 'From ₹9,999',  price: 'From ₹7,000',  accent: '#727750' },
+  { key: 'hotel',      title: 'Hotel / Homestay / PG', desc: 'Room listings, amenities, booking inquiry',                priceWas: 'From ₹17,999', price: 'From ₹12,600', accent: '#6B714A' },
 ];
 
 /* All 12 live demos on domeweb.shop */

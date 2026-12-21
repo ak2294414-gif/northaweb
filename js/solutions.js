@@ -152,7 +152,7 @@ const ADDONS = {
 const SOLUTIONS = {
   showcase: {
     title: 'Collection Showcase Website', tagline: 'Display your products beautifully — drive enquiries on WhatsApp',
-    icon: '🛍️', accent: '#0052CC',
+    icon: '🛍️', accent: '#58633D',
     seoDesc: 'Get a fast, mobile-first collection showcase website for your store. NorthWeb Co. builds product display websites for businesses across Assam and Northeast India.',
     forBusinesses: ['Clothing stores & boutiques','Jewellery shops','Handicraft sellers','Electronics dealers','Home decor & furniture','Gift shops','Book stores','Art galleries','Any business with products to display'],
     features: ['Product gallery with categories & filters','Mobile-optimised product cards','WhatsApp "Ask About This" button per product','Business info & contact section','Google Maps embed','Photo gallery / lookbook section','SEO-ready page structure','Fast loading — no heavy frameworks','Up to 40 products, 3 categories'],
@@ -183,7 +183,7 @@ const SOLUTIONS = {
   },
   business: {
     title: 'Business / Corporate Website', tagline: 'Professional online presence that builds credibility for your company',
-    icon: '🏢', accent: '#7C3AED',
+    icon: '🏢', accent: '#868B62',
     seoDesc: 'Get a professional business or corporate website. NorthWeb Co. builds credibility-first websites for agencies, firms, and service businesses across Northeast India.',
     forBusinesses: ['Agencies & consultancies','IT & tech companies','Law firms & CA offices','Trading & import-export companies','Contractors & builders','Service-based businesses','Startups & small businesses'],
     features: ['Company overview & mission section','Services / products listing','Team / about us section','Client portfolio or case studies','Testimonials & trust signals','Contact & enquiry form','WhatsApp & email integration','Professional branded design','SEO-optimised structure'],
@@ -193,7 +193,7 @@ const SOLUTIONS = {
   },
   portfolio: {
     title: 'Portfolio Website', tagline: 'Showcase your best work — attract better clients',
-    icon: '🎨', accent: '#DB2777',
+    icon: '🎨', accent: '#727850',
     seoDesc: 'Get a clean, fast portfolio website to showcase your work and attract clients. NorthWeb Co. builds portfolio sites for creatives across Assam and Northeast India.',
     forBusinesses: ['Photographers & videographers','Graphic & UI designers','Architects & interior designers','Makeup artists & stylists','Writers & content creators','Freelancers & consultants','Artists & illustrators'],
     features: ['Work / project gallery (grid or masonry)','About & skills / expertise section','Client testimonials','Contact & inquiry form','Social media links','Downloadable CV option','Clean, minimal design','Fast loading — great first impression','Mobile responsive'],
@@ -203,7 +203,7 @@ const SOLUTIONS = {
   },
   realestate: {
     title: 'Real Estate / Property Website', tagline: 'Showcase properties and generate serious buyer enquiries online',
-    icon: '🏠', accent: '#0891B2',
+    icon: '🏠', accent: '#505C38',
     seoDesc: 'Get a professional real estate website with property listings and inquiry forms. NorthWeb Co. builds property websites for agents and builders across Northeast India.',
     forBusinesses: ['Real estate agents & brokers','Property builders & developers','PG & hostel owners','Commercial property owners','Land dealers','Flat / house sellers','Housing societies'],
     features: ['Property listings with photo galleries','Search & filter by type / budget','Individual property detail pages','Enquiry form per property','WhatsApp contact button per listing','Agent / company profile section','Google Maps for each property','RERA / compliance information section','Mobile-optimised browsing'],
@@ -233,7 +233,7 @@ const SOLUTIONS = {
   },
   salon: {
     title: 'Salon / Beauty Parlor Website', tagline: 'Beautiful website to grow your beauty business',
-    icon: '💅', accent: '#EC4899',
+    icon: '💅', accent: '#8D9269',
     seoDesc: 'Get a stunning website for your salon, spa or beauty parlor. NorthWeb Co. builds beauty business websites across Assam and Northeast India.',
     forBusinesses: ['Hair salons & beauty parlors','Spas & wellness centres','Nail studios','Makeup artists','Tattoo studios','Barbershops & grooming studios','Bridal makeup & styling services'],
     features: ['Services menu with prices','Photo gallery (work & ambience)','Online appointment booking form','Staff / stylist profiles','Customer reviews section','Before & after gallery','Offers & packages section','WhatsApp booking button','Mobile-optimised design'],
@@ -253,7 +253,7 @@ const SOLUTIONS = {
   },
   event: {
     title: 'Event / Wedding Website', tagline: 'Make every event unforgettable — online and offline',
-    icon: '🎉', accent: '#6D28D9',
+    icon: '🎉', accent: '#727750',
     seoDesc: 'Get a professional website for your event management company or wedding venue. NorthWeb Co. builds event websites across Assam and Northeast India.',
     forBusinesses: ['Wedding planners & decorators','Event management companies','Wedding & banquet venues','Corporate event organisers','Birthday & party planners','Conference & seminar organisers','Live show & entertainment companies'],
     features: ['Event details & full schedule','RSVP / attendance form','Photo & video gallery','Venue / location with Google Maps','Countdown timer to event','Package & pricing section','Vendor showcase section','WhatsApp contact button','Mobile-optimised design'],
@@ -263,7 +263,7 @@ const SOLUTIONS = {
   },
   hotel: {
     title: 'Hotel / Homestay / PG Website', tagline: 'Attract more guests and get direct bookings',
-    icon: '🏨', accent: '#1D4ED8',
+    icon: '🏨', accent: '#6B714A',
     seoDesc: 'Get a professional website for your hotel, homestay, or PG. NorthWeb Co. builds hospitality websites for properties across Assam and Northeast India.',
     forBusinesses: ['Hotels & resorts','Homestays & guesthouses','PGs & paying guest houses','Lodges & service apartments','Eco-resorts & nature camps','Dormitories & backpacker stays','Vacation rentals'],
     features: ['Room types with photos & amenities','Pricing & availability info','Online booking inquiry form','Photo gallery of property','Facilities & services section','Location & nearby attractions','Guest reviews section','WhatsApp booking button','Mobile-optimised design'],
@@ -273,7 +273,7 @@ const SOLUTIONS = {
   },
   seo: {
     title: 'Local SEO Add-On', tagline: 'Get found on Google by customers in your city',
-    icon: '🔍', accent: '#0052CC',
+    icon: '🔍', accent: '#58633D',
     seoDesc: 'Boost your local Google rankings with NorthWeb Co. SEO services for businesses across Assam and Northeast India.',
     forBusinesses: ['Any business with a website','Restaurants & food businesses','Retail stores & boutiques','Service businesses','Healthcare providers','Educational institutes','Hotels & hospitality'],
     features: ['Google My Business setup & optimisation','Local keyword research & targeting','On-page SEO (title tags, descriptions, headers)','Google Maps ranking improvement','Monthly ranking & traffic report','Review & reputation management guidance','Schema markup for local search','Competitor analysis','Mobile & speed optimisation review'],
@@ -483,7 +483,7 @@ function buildCalculatorHTML(key) {
   }).join('');
 
   return `
-<section class="sol-section cpro-section" id="pricingCalc" style="--sol-accent:${sol.accent}; background: linear-gradient(145deg, #060d1f 0%, #0a1628 50%, #060d1f 100%) !important;">
+<section class="sol-section cpro-section" id="pricingCalc" style="--sol-accent:${sol.accent}; background: linear-gradient(145deg, #151D15 0%, #182118 50%, #151D15 100%) !important;">
   <div class="sol-section-inner">
     <div class="section-eyebrow" style="color:rgba(255,255,255,.55)">Build Your Package</div>
     <div class="cpro-header-row">

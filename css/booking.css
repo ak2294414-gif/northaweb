@@ -69,7 +69,7 @@
 .fg input::placeholder, .fg textarea::placeholder { color: var(--text-soft); }
 .fg input:focus, .fg select:focus, .fg textarea:focus {
   outline: none; border-color: var(--blue);
-  background: var(--white); box-shadow: 0 0 0 3px rgba(0,82,204,.1);
+  background: var(--white); box-shadow: 0 0 0 3px rgba(88,99,61,.1);
 }
 .fg input.invalid, .fg select.invalid, .fg textarea.invalid {
   border-color: var(--red);
@@ -102,7 +102,7 @@
   cursor: pointer; transition: transform .15s, box-shadow .15s, background .2s;
   display: flex; align-items: center; justify-content: center; gap: .55rem;
 }
-.btn-submit:hover { background: var(--blue-d); transform: translateY(-2px); box-shadow: 0 8px 24px rgba(0,82,204,.25); }
+.btn-submit:hover { background: var(--blue-d); transform: translateY(-2px); box-shadow: 0 8px 24px rgba(88,99,61,.25); }
 .btn-submit:disabled { opacity: .6; cursor: not-allowed; transform: none; }
 .form-note { font-size: .75rem; color: var(--text-soft); text-align: center; margin-top: .7rem; line-height: 1.55; }
 

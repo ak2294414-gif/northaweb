@@ -6,24 +6,24 @@
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
 :root {
-  --bg:        #F5F7FA;
-  --bg-blue:   #EBF1FF;
-  --bg-dark:   #0A1628;
-  --blue:      #0052CC;
-  --blue-d:    #003D99;
-  --blue-l:    #E8F0FF;
+  --bg:        #F5F4E6;
+  --bg-blue:   #F1F0DE;
+  --bg-dark:   #182118;
+  --blue:      #58633D;
+  --blue-d:    #3F4D2F;
+  --blue-l:    #F0EFDB;
   --amber:     #E8820C;
   --amber-d:   #C46A00;
   --green:     #16A34A;
   --red:       #DC2626;
-  --text:      #0D0D1A;
-  --text-mid:  #3D4458;
-  --text-soft: #6B7280;
+  --text:      #161E16;
+  --text-mid:  #3C4B2E;
+  --text-soft: #666E47;
   --white:     #FFFFFF;
-  --border:    #DDE3EE;
+  --border:    #E1E1C4;
   --radius:    12px;
-  --shadow-s:  0 2px 8px rgba(0,82,204,.07);
-  --shadow-m:  0 6px 24px rgba(0,82,204,.13);
+  --shadow-s:  0 2px 8px rgba(88,99,61,.07);
+  --shadow-m:  0 6px 24px rgba(88,99,61,.13);
 }
 
 html { scroll-behavior: smooth; }
@@ -53,7 +53,7 @@ body {
   padding: 1rem 6%; display: flex; align-items: center; gap: 1.5rem; flex-wrap: wrap;
   border-top: 1px solid rgba(255,255,255,.1); font-size: .84rem;
 }
-#cookieBanner a { color: #93C5FD; }
+#cookieBanner a { color: #C0C29A; }
 .cookie-actions { display: flex; gap: .7rem; margin-left: auto; flex-shrink: 0; }
 .cookie-btn { padding: .45rem 1.1rem; border-radius: 8px; border: none; cursor: pointer; font-size: .82rem; font-weight: 600; }
 .cookie-btn.accept { background: var(--blue); color: #fff; }
@@ -210,12 +210,12 @@ footer {
 /* ── SALE STRIP (minimal, no seasonal decoration) ── */
 #sale-strip {
   position: sticky; top: 0; z-index: 1000;
-  background: var(--ink, #0B1220);
+  background: var(--ink, #161F16);
   border-bottom: 1px solid rgba(255,255,255,.08);
 }
 .ss-content {
   display: flex; align-items: center; justify-content: center; gap: .5rem;
-  color: #E9EEF5; font-size: .82rem; font-weight: 500;
+  color: #EBEBD3; font-size: .82rem; font-weight: 500;
   padding: .5rem 1rem; text-align: center;
 }
 .ss-dot {
@@ -229,7 +229,7 @@ footer {
 .price-was-sm { font-size: .72em; margin-right: .3rem; }
 .price-now { color: #16A34A; font-weight: 800; }
 .discount-badge {
-  display: inline-block; background: #0F172A; color: #fff;
+  display: inline-block; background: #1A2319; color: #fff;
   font-size: .62rem; font-weight: 700; letter-spacing: .03em;
   border-radius: 99px; padding: .12rem .5rem; margin-left: .4rem;
   vertical-align: middle; text-transform: uppercase;
@@ -237,7 +237,7 @@ footer {
 .coupon-box { display: flex; gap: .5rem; margin-top: .75rem; }
 .coupon-box input {
   flex: 1; min-width: 0; padding: .55rem .75rem;
-  border: 1px solid var(--border, #d7e0ea); border-radius: 8px;
+  border: 1px solid var(--border, #DBDCBD); border-radius: 8px;
   font-size: .85rem; text-transform: uppercase;
 }
 .coupon-apply-btn { padding: .55rem 1rem; font-size: .85rem; white-space: nowrap; }
@@ -260,7 +260,7 @@ footer {
 
 /* ── DEPTH & MICRO-INTERACTIONS (real polish, not decoration) ── */
 .hv-main {
-  box-shadow: 0 30px 60px -15px rgba(15,23,42,.35), 0 10px 25px -8px rgba(15,23,42,.18);
+  box-shadow: 0 30px 60px -15px rgba(26,35,25,.35), 0 10px 25px -8px rgba(26,35,25,.18);
   transform: perspective(1400px) rotateY(-4deg) rotateX(2deg);
   transition: transform .5s ease;
 }
@@ -272,12 +272,12 @@ footer {
 }
 .sol-home-card:hover, .src-card:hover {
   transform: translateY(-4px);
-  box-shadow: 0 16px 32px -12px rgba(15,23,42,.18);
+  box-shadow: 0 16px 32px -12px rgba(26,35,25,.18);
 }
 .btn-primary, .btn-nav, .btn-secondary {
   transition: transform .15s ease, box-shadow .15s ease, filter .15s ease;
 }
-.btn-primary:hover { transform: translateY(-2px); box-shadow: 0 10px 24px -8px rgba(21,101,192,.35); }
+.btn-primary:hover { transform: translateY(-2px); box-shadow: 0 10px 24px -8px rgba(92,102,64,.35); }
 .btn-primary:active { transform: translateY(0); }
 
 /* ── SCROLL REVEAL ── */
@@ -293,3 +293,9 @@ footer {
 
 .nw-icon.icon-green { color: #16A34A; }
 .hmc-value .nw-icon, .hv-badge .nw-icon { color: inherit; }
+
+/* ===== Forest theme ===== */
+:root{--bg:#F1F0DD;--white:#FCFBF2;--border:#D6D6B8;--amber:#C96F14;--amber-d:#A4590C}
+#sale-strip{display:none!important}
+html .sol-hero,html .booking-hero,html .final-cta-section,html body .cpro-section{background:linear-gradient(100deg,rgba(14,22,14,.9),rgba(24,33,24,.74) 55%,rgba(40,48,30,.5)),url('../images/hero-bg.jpg') center/cover no-repeat!important}
+.sol-hero,.sol-hero h1,.booking-hero h1,.final-cta-section h2{color:#fff}
