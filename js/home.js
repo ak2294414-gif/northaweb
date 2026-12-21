@@ -170,7 +170,53 @@ function renderDemoGrid() {
     </div>`).join('');
 }
 
+/* ---------- COUNT-UP ANIMATION (0 → target%) ---------- */
+function initCountUp() {
+  const els = document.querySelectorAll('.h-stat-count');
+  if (!els.length) return;
+  const reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const animate = (el) => {
+    const target = parseInt(el.dataset.target, 10) || 0;
+    if (reduceMotion) { el.textContent = target + '%'; return; }
+    const duration = 1200;
+    const start = performance.now();
+    function tick(now) {
+      const p = Math.min(1, (now - start) / duration);
+      const val = Math.round(target * (1 - Math.pow(1 - p, 3))); // ease-out
+      el.textContent = val + '%';
+      if (p < 1) requestAnimationFrame(tick);
+    }
+    requestAnimationFrame(tick);
+  };
+  if ('IntersectionObserver' in window) {
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach(e => { if (e.isIntersecting) { animate(e.target); io.unobserve(e.target); } });
+    }, { threshold: 0.4 });
+    els.forEach(el => io.observe(el));
+  } else {
+    els.forEach(animate);
+  }
+}
+
+/* ---------- HERO TICKER: rotates through website-type count labels ---------- */
+function initHeroTicker() {
+  const el = document.getElementById('heroTicker');
+  if (!el) return;
+  const values = ['12', '24hr', '100%'];
+  const labels = ['Website Types', 'Response Time', 'Custom Coded'];
+  const labelEl = el.parentElement.querySelector('.h-stat-label');
+  let i = 0;
+  setInterval(() => {
+    i = (i + 1) % values.length;
+    el.classList.remove('ticking'); void el.offsetWidth; el.classList.add('ticking');
+    el.textContent = values[i];
+    if (labelEl) labelEl.textContent = labels[i];
+  }, 2600);
+}
+
 document.addEventListener('DOMContentLoaded', () => {
   renderSolutionCards();
   renderDemoGrid();
+  initCountUp();
+  initHeroTicker();
 });

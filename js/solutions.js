@@ -296,7 +296,7 @@ let _calcState = {};
    on top of that already-discounted price — it never touches the original
    price, so the math stays honest and auditable end to end. */
 const COUPONS = {
-  'WINTERARC20': { pct: 20, label: 'Winter Arc coupon — extra 20% off' }
+  'EXTRA20': { pct: 20, label: 'Launch offer — extra 20% off' }
 };
 let _appliedCoupon = null;
 
@@ -313,7 +313,7 @@ function applyCoupon() {
     return;
   }
   _appliedCoupon = c;
-  result.innerHTML = `<span class="coupon-valid coupon-pop">❄️✅ ${c.label} applied — 30% + 20% off stacked!</span>`;
+  result.innerHTML = `<span class="coupon-valid coupon-pop">✅ ${c.label} applied — 30% + 20% off stacked!</span>`;
   calcRender();
 }
 
@@ -384,7 +384,7 @@ function calcRender() {
   const bdEl    = document.getElementById('cr-breakdown');
   const btnEl   = document.getElementById('cr-book-btn');
 
-  // totalSetup already includes the automatic 30% Winter Arc sale (cfg.base.setup is the sale price).
+  // totalSetup already includes the automatic 30% launch sale (cfg.base.setup is the sale price).
   const saleSetup  = totalSetup;
   let finalSetup   = saleSetup;
   if (_appliedCoupon) {
@@ -491,7 +491,7 @@ function buildCalculatorHTML(key) {
         <h2 style="color:#fff">Customise & see your price live</h2>
         <p class="cpro-subtitle">Toggle features on or off — your total updates instantly</p>
       </div>
-      <div class="cpro-base-pill">❄️ Winter Arc Sale — Base: <span class="price-was">₹${cfg.base.setupOriginal.toLocaleString('en-IN')}</span> <strong class="price-now">₹${cfg.base.setup.toLocaleString('en-IN')}</strong><span class="discount-badge">30% OFF</span> + ₹${cfg.base.monthly.toLocaleString('en-IN')}/mo</div>
+      <div class="cpro-base-pill">Launch Sale — Base: <span class="price-was">₹${cfg.base.setupOriginal.toLocaleString('en-IN')}</span> <strong class="price-now">₹${cfg.base.setup.toLocaleString('en-IN')}</strong><span class="discount-badge">30% OFF</span> + ₹${cfg.base.monthly.toLocaleString('en-IN')}/mo mandatory</div>
     </div>
 
     <div class="cpro-layout">

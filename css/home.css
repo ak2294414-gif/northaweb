@@ -9,7 +9,27 @@
   display: grid; grid-template-columns: 1fr 1fr;
   gap: 4rem; align-items: center;
   border-bottom: 1px solid var(--border);
+  position: relative;
 }
+.hero.hero-bg-img {
+  background-image: linear-gradient(100deg, rgba(8,15,12,.88) 0%, rgba(8,15,12,.72) 45%, rgba(8,15,12,.45) 100%), url('../images/hero-bg.jpg');
+  background-size: cover;
+  background-position: center;
+}
+.hero.hero-bg-img h1,
+.hero.hero-bg-img .hero-sub,
+.hero.hero-bg-img .h-stat-num,
+.hero.hero-bg-img .h-stat-label { color: #fff; }
+.hero.hero-bg-img h1 strong { color: #cfe8a8; }
+.hero.hero-bg-img .hero-eyebrow { background: rgba(255,255,255,.14); color: #fff; }
+.hero.hero-bg-img .h-stat-divider { background: rgba(255,255,255,.25); }
+
+/* ── Hero rotating ticker + count-up stat ── */
+.h-stat-ticker { display: inline-block; min-width: 1.6ch; }
+@media (prefers-reduced-motion: no-preference) {
+  .h-stat-ticker.ticking { animation: hstat-pop .35s ease; }
+}
+@keyframes hstat-pop { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: translateY(0); } }
 .hero-eyebrow {
   display: inline-flex; align-items: center; gap: .5rem;
   background: var(--blue-l); color: var(--blue);
