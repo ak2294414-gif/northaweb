@@ -172,51 +172,28 @@ function renderDemoGrid() {
 
 /* ---------- COUNT-UP ANIMATION (0 → target%) ---------- */
 function initCountUp() {
-  const els = document.querySelectorAll('.h-stat-count');
-  if (!els.length) return;
-  const reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const animate = (el) => {
-    const target = parseInt(el.dataset.target, 10) || 0;
-    if (reduceMotion) { el.textContent = target + '%'; return; }
-    const duration = 1200;
-    const start = performance.now();
-    function tick(now) {
-      const p = Math.min(1, (now - start) / duration);
-      const val = Math.round(target * (1 - Math.pow(1 - p, 3))); // ease-out
-      el.textContent = val + '%';
-      if (p < 1) requestAnimationFrame(tick);
-    }
-    requestAnimationFrame(tick);
-  };
-  if ('IntersectionObserver' in window) {
-    const io = new IntersectionObserver((entries) => {
-      entries.forEach(e => { if (e.isIntersecting) { animate(e.target); io.unobserve(e.target); } });
+  // each number counts up once, one step at a time, finishing in 2.5s
+  document.querySelectorAll('.h-stat-count').forEach(el => {
+    const target = Number(el.dataset.target);
+    const suffix = el.dataset.suffix ?? '%';
+    let start;
+    const step = now => {
+      start ??= now;
+      const p = Math.min((now - start) / 2500, 1);
+      el.textContent = Math.round(p * target) + suffix;
+      if (p < 1) requestAnimationFrame(step);
+    };
+    const run = () => requestAnimationFrame(step);
+    if (!('IntersectionObserver' in window)) return run();
+    const io = new IntersectionObserver(es => {
+      if (es[0].isIntersecting) { io.disconnect(); run(); }
     }, { threshold: 0.4 });
-    els.forEach(el => io.observe(el));
-  } else {
-    els.forEach(animate);
-  }
-}
-
-/* ---------- HERO TICKER: rotates through website-type count labels ---------- */
-function initHeroTicker() {
-  const el = document.getElementById('heroTicker');
-  if (!el) return;
-  const values = ['12', '24hr', '100%'];
-  const labels = ['Website Types', 'Response Time', 'Custom Coded'];
-  const labelEl = el.parentElement.querySelector('.h-stat-label');
-  let i = 0;
-  setInterval(() => {
-    i = (i + 1) % values.length;
-    el.classList.remove('ticking'); void el.offsetWidth; el.classList.add('ticking');
-    el.textContent = values[i];
-    if (labelEl) labelEl.textContent = labels[i];
-  }, 2600);
+    io.observe(el);
+  });
 }
 
 document.addEventListener('DOMContentLoaded', () => {
   renderSolutionCards();
   renderDemoGrid();
   initCountUp();
-  initHeroTicker();
 });
