@@ -206,52 +206,35 @@ footer {
   vertical-align: middle; margin-left: .35rem;
 }
 
-/* ── WINTER ARC RIBBON (site-wide festive banner, string lights) ── */
-#winter-sale-bar {
-  position: sticky; top: 0; z-index: 1000;
-  background: linear-gradient(180deg, #0b2e5c, #123b73 70%, #0e3365);
-  border-bottom: 2px solid #ffd54a;
-  padding-bottom: .45rem;
-}
-.wsb-lights {
-  display: flex; justify-content: space-evenly; padding: .3rem .5rem 0;
-}
-.wsb-bulb {
-  width: 9px; height: 9px; border-radius: 50%;
-  background: #ffd54a; box-shadow: 0 0 6px 2px rgba(255,213,74,.7);
-  animation: wsb-twinkle 1.6s ease-in-out infinite;
-}
-.wsb-bulb:nth-child(2n)   { background:#ff5a5a; box-shadow:0 0 6px 2px rgba(255,90,90,.7);  animation-delay:.2s; }
-.wsb-bulb:nth-child(3n)   { background:#5ad1ff; box-shadow:0 0 6px 2px rgba(90,209,255,.7); animation-delay:.4s; }
-.wsb-bulb:nth-child(4n)   { background:#7dff8a; box-shadow:0 0 6px 2px rgba(125,255,138,.7); animation-delay:.6s; }
-@keyframes wsb-twinkle { 0%,100% { opacity:.35; transform:scale(.85); } 50% { opacity:1; transform:scale(1.15); } }
-.wsb-content {
-  display: flex; align-items: center; justify-content: center; gap: .6rem;
-  color: #fff; font-size: .85rem; font-weight: 600; text-align: center;
-  padding: .45rem 1rem 0; flex-wrap: wrap;
-}
-.wsb-tree { font-size: 1.1rem; }
-.wsb-santa { font-size: 1rem; display: inline-block; animation: wsb-glide 2.8s ease-in-out infinite; }
-@keyframes wsb-glide { 0%,100% { transform: translateX(0); } 50% { transform: translateX(6px); } }
-.wsb-text strong { color: #ffe9a8; }
-@media (prefers-reduced-motion: reduce) {
-  .wsb-bulb, .wsb-santa { animation: none; }
-}
 
-/* ── DISCOUNT PRICE DISPLAY (30% auto-applied + WINTERARC20 coupon stack) ── */
-.price-was { text-decoration: line-through; opacity: .6; font-weight: 500; margin-right: .4rem; }
+/* ── SALE STRIP (minimal, no seasonal decoration) ── */
+#sale-strip {
+  position: sticky; top: 0; z-index: 1000;
+  background: var(--ink, #0B1220);
+  border-bottom: 1px solid rgba(255,255,255,.08);
+}
+.ss-content {
+  display: flex; align-items: center; justify-content: center; gap: .5rem;
+  color: #E9EEF5; font-size: .82rem; font-weight: 500;
+  padding: .5rem 1rem; text-align: center;
+}
+.ss-dot {
+  width: 6px; height: 6px; border-radius: 50%; background: #34D399;
+  box-shadow: 0 0 0 3px rgba(52,211,153,.18); flex-shrink: 0;
+}
+.ss-text strong { color: #fff; font-weight: 700; }
+
+/* ── PRICE / COUPON DISPLAY (functional, no theme styling) ── */
+.price-was, .price-was-sm { text-decoration: line-through; opacity: .55; font-weight: 500; margin-right: .4rem; }
+.price-was-sm { font-size: .72em; margin-right: .3rem; }
 .price-now { color: #16A34A; font-weight: 800; }
 .discount-badge {
-  display: inline-block; background: #dc2626; color: #fff;
-  font-size: .62rem; font-weight: 800; letter-spacing: .03em;
+  display: inline-block; background: #0F172A; color: #fff;
+  font-size: .62rem; font-weight: 700; letter-spacing: .03em;
   border-radius: 99px; padding: .12rem .5rem; margin-left: .4rem;
   vertical-align: middle; text-transform: uppercase;
 }
-
-/* ── COUPON BOX ── */
-.coupon-box {
-  display: flex; gap: .5rem; margin-top: .75rem;
-}
+.coupon-box { display: flex; gap: .5rem; margin-top: .75rem; }
 .coupon-box input {
   flex: 1; min-width: 0; padding: .55rem .75rem;
   border: 1px solid var(--border, #d7e0ea); border-radius: 8px;
@@ -261,93 +244,52 @@ footer {
 .coupon-result { margin-top: .5rem; font-size: .85rem; min-height: 1.2em; }
 .coupon-valid { color: #16A34A; font-weight: 700; }
 .coupon-invalid { color: #dc2626; font-weight: 600; }
-.coupon-pop { display: inline-block; animation: coupon-pop .45s ease; }
+.coupon-pop { display: inline-block; animation: coupon-pop .4s ease; }
 @keyframes coupon-pop {
-  0%   { transform: scale(0.7); opacity: 0; }
-  60%  { transform: scale(1.08); opacity: 1; }
-  100% { transform: scale(1); }
+  0%   { transform: scale(0.85); opacity: 0; }
+  100% { transform: scale(1); opacity: 1; }
 }
 @media (prefers-reduced-motion: reduce) { .coupon-pop { animation: none; } }
 
-/* ── WINTER ARC THEME (site-wide ambient snowfall + icy accents) ── */
-#winter-arc-snow {
-  position: fixed; inset: 0; z-index: 2; pointer-events: none;
-  overflow: hidden;
+/* ── ICON (consistent inline-SVG icon system, replaces emoji) ── */
+.nw-icon {
+  display: inline-flex; align-items: center; justify-content: center;
+  flex-shrink: 0; line-height: 0;
 }
-.wa-flake {
-  position: absolute; top: -10%; color: #bfe3ff; opacity: .55;
-  text-shadow: 0 0 4px rgba(191,227,255,.8);
-  animation-name: wa-fall; animation-timing-function: linear; animation-iteration-count: infinite;
-  will-change: transform;
+.nw-icon svg { width: 1em; height: 1em; stroke: currentColor; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+
+/* ── DEPTH & MICRO-INTERACTIONS (real polish, not decoration) ── */
+.hv-main {
+  box-shadow: 0 30px 60px -15px rgba(15,23,42,.35), 0 10px 25px -8px rgba(15,23,42,.18);
+  transform: perspective(1400px) rotateY(-4deg) rotateX(2deg);
+  transition: transform .5s ease;
 }
-@keyframes wa-fall {
-  0%   { transform: translateY(-10vh) translateX(0) rotate(0deg); }
-  50%  { transform: translateY(55vh) translateX(18px) rotate(180deg); }
-  100% { transform: translateY(110vh) translateX(-10px) rotate(360deg); }
+.hv-main:hover { transform: perspective(1400px) rotateY(0deg) rotateX(0deg); }
+@media (max-width: 900px) { .hv-main { transform: none; } }
+
+.sol-home-card, .src-card, .spc, .b-detail {
+  transition: transform .22s ease, box-shadow .22s ease;
 }
-body.winter-arc-theme {
-  background-image:
-    radial-gradient(ellipse at top, rgba(224, 242, 255, 0.55) 0%, rgba(255,255,255,0) 55%);
+.sol-home-card:hover, .src-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 16px 32px -12px rgba(15,23,42,.18);
 }
-body.winter-arc-theme nav[role="navigation"] {
-  border-bottom: 1px solid #cfe8ff;
+.btn-primary, .btn-nav, .btn-secondary {
+  transition: transform .15s ease, box-shadow .15s ease, filter .15s ease;
 }
-body.winter-arc-theme .btn-primary {
-  box-shadow: 0 0 0 2px rgba(191,227,255,.5), 0 4px 14px rgba(21,101,192,.25);
+.btn-primary:hover { transform: translateY(-2px); box-shadow: 0 10px 24px -8px rgba(21,101,192,.35); }
+.btn-primary:active { transform: translateY(0); }
+
+/* ── SCROLL REVEAL ── */
+.reveal-on-scroll {
+  opacity: 0; transform: translateY(18px);
+  transition: opacity .6s ease, transform .6s ease;
 }
-body.winter-arc-theme .sol-home-card,
-body.winter-arc-theme .sol-price-card,
-body.winter-arc-theme .cpro-summary-inner {
-  border: 1px solid #d9edff;
-  box-shadow: 0 2px 18px rgba(21,101,192,.08);
-}
+.reveal-on-scroll.is-visible { opacity: 1; transform: translateY(0); }
 @media (prefers-reduced-motion: reduce) {
-  #winter-arc-snow { display: none; }
-}
-@media (max-width: 600px) {
-  #winter-arc-snow { opacity: .7; }
+  .reveal-on-scroll { opacity: 1; transform: none; transition: none; }
+  .hv-main, .sol-home-card, .src-card, .btn-primary { transition: none; }
 }
 
-.price-was-sm { text-decoration: line-through; opacity: .5; font-size: .72em; margin-right: .3rem; }
-
-/* ── WINTER ARC DECOR: corner christmas tree + flying sleigh ── */
-#winter-arc-decor {
-  position: fixed; inset: 0; z-index: 3; pointer-events: none;
-}
-.wa-tree {
-  position: fixed; bottom: 14px; right: 14px;
-  width: 46px; height: 46px; z-index: 950;
-}
-.wa-tree-emoji { font-size: 2.4rem; display: block; filter: drop-shadow(0 0 6px rgba(0,0,0,.25)); }
-.wa-tree-light {
-  position: absolute; width: 6px; height: 6px; border-radius: 50%;
-  animation: wsb-twinkle 1.4s ease-in-out infinite;
-}
-.wa-tl1 { top: 6px;  left: 18px; background:#ffd54a; box-shadow:0 0 6px 2px rgba(255,213,74,.8); }
-.wa-tl2 { top: 16px; left: 8px;  background:#ff5a5a; box-shadow:0 0 6px 2px rgba(255,90,90,.8); animation-delay:.3s; }
-.wa-tl3 { top: 24px; left: 26px; background:#5ad1ff; box-shadow:0 0 6px 2px rgba(90,209,255,.8); animation-delay:.6s; }
-.wa-tl4 { top: 34px; left: 14px; background:#7dff8a; box-shadow:0 0 6px 2px rgba(125,255,138,.8); animation-delay:.9s; }
-
-.wa-sleigh {
-  position: fixed; top: 10%; left: -10%;
-  font-size: 1.6rem; z-index: 4;
-  animation: wa-sleigh-fly 26s linear infinite;
-  animation-delay: 4s;
-  white-space: nowrap;
-}
-@keyframes wa-sleigh-fly {
-  0%   { left: -10%; top: 10%; transform: scaleX(1); opacity: 0; }
-  5%   { opacity: 1; }
-  45%  { left: 60%; top: 6%; }
-  50%  { left: 110%; top: 4%; transform: scaleX(1); opacity: 0; }
-  50.01% { transform: scaleX(-1); }
-  100% { left: 110%; top: 4%; opacity: 0; }
-}
-@media (max-width: 640px) {
-  .wa-tree-emoji { font-size: 1.8rem; }
-  .wa-sleigh { font-size: 1.2rem; }
-}
-@media (prefers-reduced-motion: reduce) {
-  .wa-tree-light { animation: none; }
-  .wa-sleigh { display: none; }
-}
+.nw-icon.icon-green { color: #16A34A; }
+.hmc-value .nw-icon, .hv-badge .nw-icon { color: inherit; }

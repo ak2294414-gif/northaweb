@@ -17,67 +17,45 @@ const EMAIL      = 'northwebco.shop@gmail.com';
 /* All paths are now root-relative — base-detect.js handles GitHub Pages */
 function getRelHref(path) { return path; }
 
-/* ---------- WINTER ARC RIBBON (site-wide, no coupon code shown here) ---------- */
-function renderWinterSaleBanner() {
-  if (document.getElementById('winter-sale-bar')) return;
+/* ---------- SALE STRIP (minimal, no seasonal decoration) ---------- */
+function renderSaleStrip() {
+  if (document.getElementById('sale-strip')) return;
   const bar = document.createElement('div');
-  bar.id = 'winter-sale-bar';
+  bar.id = 'sale-strip';
   bar.innerHTML = `
-    <div class="wsb-lights" aria-hidden="true">${'<span class="wsb-bulb"></span>'.repeat(16)}</div>
-    <div class="wsb-content">
-      <span class="wsb-tree" aria-hidden="true">🎄</span>
-      <span class="wsb-text"><strong>Winter Arc Sale</strong> — 30% OFF every plan's setup fee, applied automatically. No code needed.</span>
-      <span class="wsb-santa" aria-hidden="true">🛷🦌</span>
+    <div class="ss-content">
+      <span class="ss-dot" aria-hidden="true"></span>
+      <span class="ss-text"><strong>30% off</strong> every plan's one-time setup fee — applied automatically, no code needed.</span>
     </div>`;
   document.body.prepend(bar);
-  document.body.classList.add('has-winter-banner');
+  document.body.classList.add('has-sale-strip');
 }
 
-/* ---------- WINTER ARC SNOWFALL (site-wide ambient theme) ---------- */
-function renderWinterArcSnow() {
-  if (document.getElementById('winter-arc-snow')) return;
-  if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  const wrap = document.createElement('div');
-  wrap.id = 'winter-arc-snow';
-  wrap.setAttribute('aria-hidden', 'true');
-  const flakes = ['❄', '❅', '❆'];
-  let html = '';
-  for (let i = 0; i < 28; i++) {
-    const left  = (Math.random() * 100).toFixed(2);
-    const dur   = (8 + Math.random() * 10).toFixed(2);
-    const delay = (Math.random() * 12).toFixed(2);
-    const size  = (0.6 + Math.random() * 1.1).toFixed(2);
-    const flake = flakes[i % flakes.length];
-    html += `<span class="wa-flake" style="left:${left}%;animation-duration:${dur}s;animation-delay:-${delay}s;font-size:${size}rem;">${flake}</span>`;
+/* ---------- SCROLL-REVEAL (subtle fade/lift-in as sections enter view) ---------- */
+function initScrollReveal() {
+  const els = document.querySelectorAll('.reveal-on-scroll');
+  if (!els.length) return;
+  if (!('IntersectionObserver' in window) ||
+      (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches)) {
+    els.forEach(el => el.classList.add('is-visible'));
+    return;
   }
-  wrap.innerHTML = html;
-  document.body.appendChild(wrap);
-  document.body.classList.add('winter-arc-theme');
-}
-
-/* ---------- WINTER ARC DECOR (christmas tree + flying sleigh) ---------- */
-function renderWinterArcDecor() {
-  if (document.getElementById('winter-arc-decor')) return;
-  const el = document.createElement('div');
-  el.id = 'winter-arc-decor';
-  el.setAttribute('aria-hidden', 'true');
-  el.innerHTML = `
-    <div class="wa-tree">
-      <span class="wa-tree-emoji">🎄</span>
-      <span class="wa-tree-light wa-tl1"></span>
-      <span class="wa-tree-light wa-tl2"></span>
-      <span class="wa-tree-light wa-tl3"></span>
-      <span class="wa-tree-light wa-tl4"></span>
-    </div>
-    <div class="wa-sleigh">🛷🦌🦌</div>`;
-  document.body.appendChild(el);
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('is-visible');
+        io.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+  els.forEach(el => io.observe(el));
 }
 
 /* ---------- NAV ---------- */
 function renderNav(activePage) {
-  renderWinterSaleBanner();
-  renderWinterArcSnow();
-  renderWinterArcDecor();
+  renderSaleStrip();
+  document.addEventListener('DOMContentLoaded', initScrollReveal);
+  if (document.readyState !== 'loading') initScrollReveal();
   const linksHTML = NAV_LINKS.map(l => {
     const isAct = activePage && l.href.includes(activePage);
     const cls   = [l.highlight ? 'btn-nav' : '', isAct ? 'active' : ''].filter(Boolean).join(' ');

@@ -2,28 +2,43 @@
    NorthWeb Co. — Homepage JavaScript
    ============================================================ */
 
-/* Winter Arc Sale: every plan's one-time setup fee is automatically 30% off (shown was/now below).
+/* Sale: every plan's one-time setup fee is automatically 30% off (shown was/now below).
    An additional coupon code (WINTERARC20) stacks a further 20% off on the solution page calculator. */
+
+/* Consistent inline-SVG icon set, keyed by plan key (replaces emoji category icons) */
+const PLAN_ICONS = {
+  showcase:   '<svg viewBox="0 0 24 24"><path d="M6 2 3 7v13a1 1 0 0 0 1 1h16a1 1 0 0 0 1-1V7l-3-5"/><path d="M3 7h18M8 11a4 4 0 0 0 8 0"/></svg>',
+  ecommerce:  '<svg viewBox="0 0 24 24"><circle cx="9" cy="21" r="1"/><circle cx="19" cy="21" r="1"/><path d="M2.5 3h2l2.7 12.4a2 2 0 0 0 2 1.6h8.3a2 2 0 0 0 2-1.6L21 7H6"/></svg>',
+  restaurant: '<svg viewBox="0 0 24 24"><path d="M3 2v7a2 2 0 0 0 2 2v11M7 2v7M11 2v7M16 2a4 4 0 0 0-4 4v4h4v11"/></svg>',
+  business:   '<svg viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="14" rx="1"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 13h18"/></svg>',
+  portfolio:  '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3.3"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2"/></svg>',
+  realestate: '<svg viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M10 21v-6h4v6"/></svg>',
+  education:  '<svg viewBox="0 0 24 24"><path d="M2 8 12 3l10 5-10 5-10-5Z"/><path d="M6 10.5V16c0 1.5 2.7 3 6 3s6-1.5 6-3v-5.5"/></svg>',
+  gym:        '<svg viewBox="0 0 24 24"><path d="M4 8v8M20 8v8M2 10v4M22 10v4M7 7v10M17 7v10M7 12h10"/></svg>',
+  salon:      '<svg viewBox="0 0 24 24"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M20 4 8.5 12 20 20M8.5 12 4.5 9"/></svg>',
+  medical:    '<svg viewBox="0 0 24 24"><path d="M12 21s-7-4.35-9.5-8.5C.7 9 2 5.5 5.5 4.8 8 4.3 10 5.5 12 8c2-2.5 4-3.7 6.5-3.2C22 5.5 23.3 9 21.5 12.5 19 16.65 12 21 12 21Z"/><path d="M9 11h6M12 8v6"/></svg>',
+  event:      '<svg viewBox="0 0 24 24"><path d="M4 11 7 4l10 5-3 7Z"/><path d="M4 11a6 6 0 0 0 10 6"/><circle cx="18" cy="19" r="2"/></svg>',
+  hotel:      '<svg viewBox="0 0 24 24"><path d="M3 21V7a2 2 0 0 1 2-2h4v16M9 21h12v-7H9"/><path d="M13 11h4M13 15h4"/></svg>',
+};
 const HOME_SOLUTIONS = [
-  { key: 'showcase',   icon: '🛍️', title: 'Collection Showcase', desc: 'For any store or brand that needs to show products online', priceWas: 'From ₹7,999',  price: 'From ₹5,600',  accent: '#0052CC' },
-  { key: 'ecommerce',  icon: '🛒', title: 'D2C E-commerce Store',  desc: 'Full online shop with cart, checkout & UPI payment',       priceWas: 'From ₹29,999', price: 'From ₹21,000', accent: '#E8820C' },
-  { key: 'restaurant', icon: '🍽️', title: 'Restaurant / Cafe',    desc: 'Digital menu, gallery, reservations, location',            priceWas: 'From ₹9,999',  price: 'From ₹7,000',  accent: '#16A34A' },
-  { key: 'business',   icon: '🏢', title: 'Business / Corporate',  desc: 'Professional company presence that builds credibility',    priceWas: 'From ₹11,999', price: 'From ₹8,400',  accent: '#7C3AED' },
-  { key: 'portfolio',  icon: '🎨', title: 'Portfolio Website',     desc: 'Showcase your work and attract better clients',            priceWas: 'From ₹5,999',  price: 'From ₹4,200',  accent: '#DB2777' },
-  { key: 'realestate', icon: '🏠', title: 'Real Estate / Property',desc: 'Property listings, photos, enquiry forms',                 priceWas: 'From ₹17,999', price: 'From ₹12,600', accent: '#0891B2' },
-  { key: 'education',  icon: '📚', title: 'Educational / Coaching',desc: 'Courses, enrollment, faculty profiles, schedule',          priceWas: 'From ₹14,999', price: 'From ₹10,500', accent: '#D97706' },
-  { key: 'gym',        icon: '💪', title: 'Gym / Fitness Studio',  desc: 'Membership plans, class schedule, trainer profiles',       priceWas: 'From ₹9,999',  price: 'From ₹7,000',  accent: '#DC2626' },
-  { key: 'salon',      icon: '💅', title: 'Salon / Beauty Parlor', desc: 'Services menu, gallery, appointment booking',             priceWas: 'From ₹7,999',  price: 'From ₹5,600',  accent: '#EC4899' },
-  { key: 'medical',    icon: '🏥', title: 'Clinic / Medical',      desc: 'Doctor profiles, appointments, services listing',          priceWas: 'From ₹11,999', price: 'From ₹8,400',  accent: '#0D9488' },
-  { key: 'event',      icon: '🎉', title: 'Event / Wedding',       desc: 'RSVP, schedule, countdown, gallery, packages',            priceWas: 'From ₹9,999',  price: 'From ₹7,000',  accent: '#6D28D9' },
-  { key: 'hotel',      icon: '🏨', title: 'Hotel / Homestay / PG', desc: 'Room listings, amenities, booking inquiry',                priceWas: 'From ₹17,999', price: 'From ₹12,600', accent: '#1D4ED8' },
+  { key: 'showcase',   title: 'Collection Showcase', desc: 'For any store or brand that needs to show products online', priceWas: 'From ₹7,999',  price: 'From ₹5,600',  accent: '#0052CC' },
+  { key: 'ecommerce',  title: 'D2C E-commerce Store',  desc: 'Full online shop with cart, checkout & UPI payment',       priceWas: 'From ₹29,999', price: 'From ₹21,000', accent: '#E8820C' },
+  { key: 'restaurant', title: 'Restaurant / Cafe',    desc: 'Digital menu, gallery, reservations, location',            priceWas: 'From ₹9,999',  price: 'From ₹7,000',  accent: '#16A34A' },
+  { key: 'business',   title: 'Business / Corporate',  desc: 'Professional company presence that builds credibility',    priceWas: 'From ₹11,999', price: 'From ₹8,400',  accent: '#7C3AED' },
+  { key: 'portfolio',  title: 'Portfolio Website',     desc: 'Showcase your work and attract better clients',            priceWas: 'From ₹5,999',  price: 'From ₹4,200',  accent: '#DB2777' },
+  { key: 'realestate', title: 'Real Estate / Property',desc: 'Property listings, photos, enquiry forms',                 priceWas: 'From ₹17,999', price: 'From ₹12,600', accent: '#0891B2' },
+  { key: 'education',  title: 'Educational / Coaching',desc: 'Courses, enrollment, faculty profiles, schedule',          priceWas: 'From ₹14,999', price: 'From ₹10,500', accent: '#D97706' },
+  { key: 'gym',        title: 'Gym / Fitness Studio',  desc: 'Membership plans, class schedule, trainer profiles',       priceWas: 'From ₹9,999',  price: 'From ₹7,000',  accent: '#DC2626' },
+  { key: 'salon',      title: 'Salon / Beauty Parlor', desc: 'Services menu, gallery, appointment booking',             priceWas: 'From ₹7,999',  price: 'From ₹5,600',  accent: '#EC4899' },
+  { key: 'medical',    title: 'Clinic / Medical',      desc: 'Doctor profiles, appointments, services listing',          priceWas: 'From ₹11,999', price: 'From ₹8,400',  accent: '#0D9488' },
+  { key: 'event',      title: 'Event / Wedding',       desc: 'RSVP, schedule, countdown, gallery, packages',            priceWas: 'From ₹9,999',  price: 'From ₹7,000',  accent: '#6D28D9' },
+  { key: 'hotel',      title: 'Hotel / Homestay / PG', desc: 'Room listings, amenities, booking inquiry',                priceWas: 'From ₹17,999', price: 'From ₹12,600', accent: '#1D4ED8' },
 ];
 
 /* All 12 live demos on domeweb.shop */
 const HOME_DEMOS = [
   {
     key: 'showcase',
-    icon: '🛍️',
     title: 'Collection Showcase Website',
     type: 'Clothing Store — Retail / Brand',
     live: true,
@@ -32,7 +47,6 @@ const HOME_DEMOS = [
   },
   {
     key: 'ecommerce',
-    icon: '🛒',
     title: 'D2C E-commerce Store',
     type: 'Online Shop — Direct to Consumer',
     live: true,
@@ -41,7 +55,6 @@ const HOME_DEMOS = [
   },
   {
     key: 'restaurant',
-    icon: '🍽️',
     title: 'Restaurant & Cafe Website',
     type: 'Food & Beverage — Dine In / Takeaway',
     live: true,
@@ -50,7 +63,6 @@ const HOME_DEMOS = [
   },
   {
     key: 'business',
-    icon: '🏢',
     title: 'Business / Corporate Website',
     type: 'Business Services — B2B / Local',
     live: true,
@@ -59,7 +71,6 @@ const HOME_DEMOS = [
   },
   {
     key: 'portfolio',
-    icon: '🎨',
     title: 'Portfolio / Freelance Website',
     type: 'Creative — Designer / Freelancer',
     live: true,
@@ -68,7 +79,6 @@ const HOME_DEMOS = [
   },
   {
     key: 'realestate',
-    icon: '🏠',
     title: 'Real Estate / Property Website',
     type: 'Property — Listings & Enquiry',
     live: true,
@@ -77,7 +87,6 @@ const HOME_DEMOS = [
   },
   {
     key: 'medical',
-    icon: '🏥',
     title: 'Healthcare & Clinic Website',
     type: 'Medical — Doctor / Clinic / Hospital',
     live: true,
@@ -86,7 +95,6 @@ const HOME_DEMOS = [
   },
   {
     key: 'education',
-    icon: '📚',
     title: 'Education / EdTech Website',
     type: 'Education — Coaching / Online Courses',
     live: true,
@@ -95,7 +103,6 @@ const HOME_DEMOS = [
   },
   {
     key: 'saas',
-    icon: '💻',
     title: 'SaaS / Software Product Website',
     type: 'Tech — SaaS / App / Software',
     live: true,
@@ -104,7 +111,6 @@ const HOME_DEMOS = [
   },
   {
     key: 'event',
-    icon: '🎉',
     title: 'Event & Wedding Planner Website',
     type: 'Events — Wedding / Corporate Events',
     live: true,
@@ -113,7 +119,6 @@ const HOME_DEMOS = [
   },
   {
     key: 'ngo',
-    icon: '🤝',
     title: 'NGO / Non-profit Website',
     type: 'Social Impact — NGO / Charity / Trust',
     live: true,
@@ -122,7 +127,6 @@ const HOME_DEMOS = [
   },
   {
     key: 'gym',
-    icon: '💪',
     title: 'Fitness & Wellness / Gym Website',
     type: 'Health — Gym / Yoga / Wellness Studio',
     live: true,
@@ -137,7 +141,7 @@ function renderSolutionCards() {
   if (!grid) return;
   grid.innerHTML = HOME_SOLUTIONS.map(s => `
     <a href="pages/solutions/${s.key}.html" class="sol-home-card" style="--card-accent:${s.accent}">
-      <span class="shc-icon">${s.icon}</span>
+      <span class="shc-icon nw-icon">${PLAN_ICONS[s.key] || ''}</span>
       <div class="shc-title">${s.title}</div>
       <div class="shc-desc">${s.desc}</div>
       <div class="shc-footer">
@@ -155,7 +159,7 @@ function renderDemoGrid() {
   grid.innerHTML = HOME_DEMOS.map(d => `
     <div class="demo-card live">
       <a href="${d.url}" target="_blank" rel="noopener noreferrer">
-        <div class="dc-thumb">${d.icon}</div>
+        <div class="dc-thumb nw-icon">${PLAN_ICONS[d.key] || ''}</div>
         <div class="dc-info">
           <span class="dc-badge live-badge">🟢 Live Demo</span>
           <div class="dc-title">${d.title}</div>

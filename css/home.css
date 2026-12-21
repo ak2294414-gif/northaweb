@@ -269,3 +269,7 @@
 @media (max-width: 640px) {
   .faq-grid { grid-template-columns: 1fr; }
 }
+
+/* Icon tinting for SVG plan icons (replaces emoji) */
+.shc-icon { color: var(--blue, #0052CC); }
+.dc-thumb { color: #2563eb; }
