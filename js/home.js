@@ -172,18 +172,20 @@ function renderDemoGrid() {
 
 /* ---------- COUNT-UP ANIMATION (0 → target%) ---------- */
 function initCountUp() {
-  // each number counts up once, one step at a time, finishing in 2.5s
+  // each number counts up once, one step at a time, finishing in about 5s
   document.querySelectorAll('.h-stat-count').forEach(el => {
     const target = Number(el.dataset.target);
     const suffix = el.dataset.suffix ?? '%';
-    let start;
-    const step = now => {
-      start ??= now;
-      const p = Math.min((now - start) / 2500, 1);
-      el.textContent = Math.round(p * target) + suffix;
-      if (p < 1) requestAnimationFrame(step);
+    el.textContent = '0' + suffix;
+    let n = 0;
+    const tick = () => {
+      el.textContent = ++n + suffix;
+      // roll each new number up into place
+      el.animate?.([{ transform: 'translateY(60%)', opacity: .2 }, { transform: 'none', opacity: 1 }],
+        { duration: Math.min(250, 5000 / target), easing: 'ease-out' });
+      if (n < target) setTimeout(tick, 5000 / target);
     };
-    const run = () => requestAnimationFrame(step);
+    const run = () => setTimeout(tick, 600);
     if (!('IntersectionObserver' in window)) return run();
     const io = new IntersectionObserver(es => {
       if (es[0].isIntersecting) { io.disconnect(); run(); }

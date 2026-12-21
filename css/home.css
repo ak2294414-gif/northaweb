@@ -293,3 +293,4 @@
 /* Icon tinting for SVG plan icons (replaces emoji) */
 .shc-icon { color: var(--blue, #58633D); }
 .dc-thumb { color: #7A7F57; }
+.h-stat-count{display:inline-block;font-variant-numeric:tabular-nums}
